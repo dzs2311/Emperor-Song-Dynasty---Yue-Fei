@@ -78,7 +78,38 @@ function GetCloseCity ( iPlayer, plot )
 end
 
 --------------------------------------------------------------
--- 背嵬骑军战斗增伤
+-- 背嵬骑军「越残越猛」曲线（X2 版：b=.15 / d0=.85 / 封顶 30x）
+--   已损 = 1 - HP/最大HP
+--   x    = min(已损 / d0, 1)              爆炸起点：已损 85% 时顶到封顶
+--   arg  = b + (1-b)*x，钳到 0.985        （避免 tan 发散成 ∞ / 翻负）
+--   加成 = 100 * min(tan(pi/2 * arg), 封顶)
+--   满血 +24%，已损 50% +163%，已损 85% 起 +2900%（封顶）
+--------------------------------------------------------------
+local BEIWEI_B = 0.15
+local BEIWEI_D0 = 0.85
+local BEIWEI_CAP = 30.0
+-- 战力里已经包含了曲线加成；「战后追伤」会变成双吃，默认关闭
+local BEIWEI_EXTRA_DAMAGE = false
+
+function GetBeiWeiBonusPercent(pUnit)
+	if pUnit == nil then return 0 end
+	local hp = pUnit:GetCurrHitPoints()
+	local maxhp = pUnit:GetMaxHitPoints()
+	if maxhp == nil or maxhp <= 0 then return 0 end
+	local lost = 1 - hp / maxhp
+	local x = math.min(lost / BEIWEI_D0, 1.0)
+	local arg = math.min(BEIWEI_B + (1 - BEIWEI_B) * x, 0.985)
+	return 100 * math.min(math.tan(math.pi * arg / 2), BEIWEI_CAP)
+end
+
+function RefreshBeiWeiBonus(pUnit)
+	if pUnit == nil or pUnit:IsDead() then return end
+	if not pUnit:IsHasPromotion(BeiWeiCavalryID) then return end
+	SPUEAddCombatBonus(pUnit, GetBeiWeiBonusPercent(pUnit))
+end
+
+--------------------------------------------------------------
+-- 背嵬骑军战斗增伤（追伤部分默认关闭，见 BEIWEI_EXTRA_DAMAGE）
 --------------------------------------------------------------
 function NanSongDamageDelta(iBattleUnitType, iBattleType,
 	iAttackPlayerID, iAttackUnitOrCityID, bAttackIsCity, iAttackDamage,
@@ -120,22 +151,26 @@ function NanSongDamageDelta(iBattleUnitType, iBattleType,
 						attUnit:SetMoves(attUnit:MovesLeft() + GameDefines["MOVE_DENOMINATOR"]);
 					elseif not defUnit:IsDead() then
 						-- iAttackDamage：攻击方造成的伤害
-						additionalDamage = iAttackDamage * (0 + damagefactor);
-						if additionalDamage >= maxDamage then 
-							additionalDamage = maxDamage;
+						if BEIWEI_EXTRA_DAMAGE then
+							additionalDamage = iAttackDamage * (0 + damagefactor);
+							if additionalDamage >= maxDamage then
+								additionalDamage = maxDamage;
+							end
 						end
-			
+
 						defUnit:SetHasPromotion(MoralWeaken1ID, true);
 						defUnit:SetHasPromotion(MoralWeaken2ID, true);
 					end
 				end
-			else		
+			else
 				local defCity = defPlayer:GetCityByID(iDefenseUnitOrCityID);
 				if defCity == nil then return 0 end;
 				-- iDefenseDamage：防御方造成伤害
-				additionalDamage = iAttackDamage * (0 + damagefactor);
-				if additionalDamage >= maxDamage then 
-					additionalDamage = maxDamage;
+				if BEIWEI_EXTRA_DAMAGE then
+					additionalDamage = iAttackDamage * (0 + damagefactor);
+					if additionalDamage >= maxDamage then
+						additionalDamage = maxDamage;
+					end
 				end
 			end
 
@@ -161,9 +196,11 @@ function NanSongDamageDelta(iBattleUnitType, iBattleType,
 				if not attUnit:IsDead() and not defUnit:IsDead()
 				and defUnit:IsHasPromotion(BeiWeiCavalryID) then
 					-- iDefenseDamage：防御方造成伤害
-					additionalDamage = iDefenseDamage * (0 + damagefactor);
-					if additionalDamage >= maxDamage then 
-						additionalDamage = maxDamage
+					if BEIWEI_EXTRA_DAMAGE then
+						additionalDamage = iDefenseDamage * (0 + damagefactor);
+						if additionalDamage >= maxDamage then
+							additionalDamage = maxDamage
+						end
 					end
 					attUnit:SetHasPromotion(MoralWeaken1ID, true);
 					attUnit:SetHasPromotion(MoralWeaken2ID, true);
@@ -216,25 +253,14 @@ function NanSongJoined(iPlayer, iUnitOrCity, iRole, bIsCity)
 		g_DoNanSong.attPlayerID = iPlayer;
 		g_DoNanSong.attUnitID = iUnitOrCity;
 		g_DoNanSong.attODamage = Players[ iPlayer ]:GetUnitByID(iUnitOrCity):GetDamage();
+		-- 背嵬骑军进攻时也要在「战力计算之前」刷新加成（否则要等下一场）
+		RefreshBeiWeiBonus(Players[ iPlayer ]:GetUnitByID(iUnitOrCity));
 	elseif iRole == GameInfoTypes["BATTLEROLE_DEFENDER"] or iRole == GameInfoTypes["BATTLEROLE_INTERCEPTOR"] then
 		g_DoNanSong.defPlayerID = iPlayer;
 		g_DoNanSong.defUnitID = iUnitOrCity;
 		g_DoNanSong.defODamage = Players[ iPlayer ]:GetUnitByID(iUnitOrCity):GetDamage();
-		-- 背嵬骑军加入战斗时战斗力变化
-		local pUnit = Players[ g_DoNanSong.defPlayerID ]:GetUnitByID( g_DoNanSong.defUnitID );
-		if not pUnit:IsDead() and  pUnit:IsHasPromotion(BeiWeiCavalryID) then
-			local iCombat = 0
-			local pUnitHP = pUnit:GetCurrHitPoints() 
-			local maxpUnitHP = pUnit:GetMaxHitPoints()
-			local factor = 1 - pUnitHP / maxpUnitHP + 0.01
-			local combatfactor = math.tan(math.pi * factor / 2)
-			local aCS = GameInfo.Units[pUnit:GetUnitType()].Combat
-			iCombat = aCS * (1 + combatfactor)
-			-- pUnit:SetBaseCombatStrength(iCombat)
-			SPUEAddCombatBonus(pUnit, 100 * combatfactor)
-			print("BeiWeiCavalryCombatStrength:"..iCombat)
-		end
-
+		-- 背嵬骑军防守时，加入战斗就刷新加成
+		RefreshBeiWeiBonus(Players[ iPlayer ]:GetUnitByID(iUnitOrCity));
 	end
 end
 GameEvents.BattleJoined.Add(NanSongJoined);
@@ -512,21 +538,8 @@ function BeiWeiSetBaseCombatStrength( iPlayerID, iUnitID )
 	then
 		return;
 	end
-	local pUnit = Players[ iPlayerID ]:GetUnitByID( iUnitID );
-	--print("BeiWeiCavalryCombatStrengthPre")
-	if not pUnit:IsDead() and  pUnit:IsHasPromotion(BeiWeiCavalryID) then
-		local iCombat = 0
-		local pUnitHP = pUnit:GetCurrHitPoints() 
-		local maxpUnitHP = pUnit:GetMaxHitPoints()
-		local factor = 1 - pUnitHP / maxpUnitHP + 0.01
-		local combatfactor = math.tan(math.pi * factor / 2)
-		local aCS = GameInfo.Units[pUnit:GetUnitType()].Combat
-		iCombat = aCS * (1 + combatfactor)
-		-- pUnit:SetBaseCombatStrength(iCombat)
-		SPUEAddCombatBonus(pUnit, 100 * combatfactor)
-		print("BeiWeiCavalryCombatStrength:"..iCombat)
-	end
-
+	-- 血量变化后（受伤/回血）按新曲线刷新战力加成
+	RefreshBeiWeiBonus( Players[ iPlayerID ]:GetUnitByID( iUnitID ) );
 end
 Events.SerialEventUnitSetDamage.Add( BeiWeiSetBaseCombatStrength )
 -------------------------------------------------------------------------------------------------------------
