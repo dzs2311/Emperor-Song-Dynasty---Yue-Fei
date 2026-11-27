@@ -1,4 +1,4 @@
-﻿print("---------------------------------------------------------------")
+print("---------------------------------------------------------------")
 print("------------------NanSongCombat Lua Loaded---------------------")
 print("---------------------------------------------------------------")
 
@@ -78,17 +78,16 @@ function GetCloseCity ( iPlayer, plot )
 end
 
 --------------------------------------------------------------
--- 背嵬骑军「越残越猛」曲线（X2 版：b=.15 / d0=.85 / 封顶 30x）
---   已损 = 1 - HP/最大HP
---   x    = min(已损 / d0, 1)              爆炸起点：已损 85% 时顶到封顶
---   arg  = b + (1-b)*x，钳到 0.985        （避免 tan 发散成 ∞ / 翻负）
+-- 背嵬骑军「越残越猛」曲线（X2 形状，满血=0）
+--   已损 = 1 - HP/最大HP        （满血时恒为 0 加成）
+--   x    = min(已损 / d0, 1)    爆炸起点：已损 85% 时顶到封顶
+--   arg  = x^p，p<1 → 前期抬得快；钳到 0.999 防 tan 发散
 --   加成 = 100 * min(tan(pi/2 * arg), 封顶)
---   满血 +24%，已损 50% +163%，已损 85% 起 +2900%（封顶）
 --------------------------------------------------------------
-local BEIWEI_B = 0.15
 local BEIWEI_D0 = 0.85
 local BEIWEI_CAP = 30.0
--- 战力里已包含曲线加成；「战后追伤」按用户要求保留（同一条曲线，额外再乘一次伤害）
+local BEIWEI_P = 0.7
+-- 战力里已包含曲线加成；「战后追伤」按用户要求保留（同一条曲线，再乘一次伤害）
 local BEIWEI_EXTRA_DAMAGE = true
 
 function GetBeiWeiBonusPercent(pUnit)
@@ -97,8 +96,9 @@ function GetBeiWeiBonusPercent(pUnit)
 	local maxhp = pUnit:GetMaxHitPoints()
 	if maxhp == nil or maxhp <= 0 then return 0 end
 	local lost = 1 - hp / maxhp
+	if lost <= 0 then return 0 end            -- 满血：不给加成
 	local x = math.min(lost / BEIWEI_D0, 1.0)
-	local arg = math.min(BEIWEI_B + (1 - BEIWEI_B) * x, 0.985)
+	local arg = math.min(x ^ BEIWEI_P, 0.999)
 	return 100 * math.min(math.tan(math.pi * arg / 2), BEIWEI_CAP)
 end
 
