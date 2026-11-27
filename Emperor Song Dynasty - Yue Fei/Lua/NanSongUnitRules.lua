@@ -1,4 +1,4 @@
-print("---------------------------------------------------------------")
+﻿print("---------------------------------------------------------------")
 print("------------------NanSongCombat Lua Loaded---------------------")
 print("---------------------------------------------------------------")
 
@@ -88,8 +88,8 @@ end
 local BEIWEI_B = 0.15
 local BEIWEI_D0 = 0.85
 local BEIWEI_CAP = 30.0
--- 战力里已经包含了曲线加成；「战后追伤」会变成双吃，默认关闭
-local BEIWEI_EXTRA_DAMAGE = false
+-- 战力里已包含曲线加成；「战后追伤」按用户要求保留（同一条曲线，额外再乘一次伤害）
+local BEIWEI_EXTRA_DAMAGE = true
 
 function GetBeiWeiBonusPercent(pUnit)
 	if pUnit == nil then return 0 end
@@ -135,10 +135,7 @@ function NanSongDamageDelta(iBattleUnitType, iBattleType,
 			local attUnit = attPlayer:GetUnitByID(iAttackUnitOrCityID);
 			if attUnit == nil then return 0 end;
 
-			local attUnitHP = attUnit:GetCurrHitPoints() 
-			local maxattUnitHP = attUnit:GetMaxHitPoints()
-			local factor = 1 - attUnitHP / maxattUnitHP + 0.01
-			local damagefactor = math.tan(math.pi * factor / 2)
+			local attMult = GetBeiWeiBonusPercent(attUnit) / 100
 			local maxDamage = 50000
 
 			if not bDefenseIsCity
@@ -152,7 +149,7 @@ function NanSongDamageDelta(iBattleUnitType, iBattleType,
 					elseif not defUnit:IsDead() then
 						-- iAttackDamage：攻击方造成的伤害
 						if BEIWEI_EXTRA_DAMAGE then
-							additionalDamage = iAttackDamage * (0 + damagefactor);
+							additionalDamage = iAttackDamage * attMult;
 							if additionalDamage >= maxDamage then
 								additionalDamage = maxDamage;
 							end
@@ -167,7 +164,7 @@ function NanSongDamageDelta(iBattleUnitType, iBattleType,
 				if defCity == nil then return 0 end;
 				-- iDefenseDamage：防御方造成伤害
 				if BEIWEI_EXTRA_DAMAGE then
-					additionalDamage = iAttackDamage * (0 + damagefactor);
+					additionalDamage = iAttackDamage * attMult;
 					if additionalDamage >= maxDamage then
 						additionalDamage = maxDamage;
 					end
@@ -182,10 +179,7 @@ function NanSongDamageDelta(iBattleUnitType, iBattleType,
 
 			local defUnit = defPlayer:GetUnitByID(iDefenseUnitOrCityID);
 			if defUnit == nil then return 0 end;
-			local defUnitHP = defUnit:GetCurrHitPoints() 
-			local maxdefUnitHP = defUnit:GetMaxHitPoints()
-			local factor = 1 - defUnitHP / maxdefUnitHP + 0.01
-			local damagefactor = math.tan(math.pi * factor / 2)
+			local defMult = GetBeiWeiBonusPercent(defUnit) / 100
 			local maxDamage = 50000
 
 			if not bAttackIsCity
@@ -197,7 +191,7 @@ function NanSongDamageDelta(iBattleUnitType, iBattleType,
 				and defUnit:IsHasPromotion(BeiWeiCavalryID) then
 					-- iDefenseDamage：防御方造成伤害
 					if BEIWEI_EXTRA_DAMAGE then
-						additionalDamage = iDefenseDamage * (0 + damagefactor);
+						additionalDamage = iDefenseDamage * defMult;
 						if additionalDamage >= maxDamage then
 							additionalDamage = maxDamage
 						end
