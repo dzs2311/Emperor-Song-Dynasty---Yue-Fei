@@ -3,3 +3,7 @@
 Build/
 Packages/
 *.civ5suo
+
+# 构建脚本产生的临时日志（每次构建重新生成，0 字节）
+build-*.log
+.cleanup-msg.txt
