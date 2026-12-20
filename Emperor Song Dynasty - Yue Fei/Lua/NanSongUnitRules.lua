@@ -78,15 +78,23 @@ function GetCloseCity ( iPlayer, plot )
 end
 
 --------------------------------------------------------------
--- 背嵬骑军「越残越猛」曲线（X2 形状，满血=0）
---   已损 = 1 - HP/最大HP        （满血时恒为 0 加成）
---   x    = min(已损 / d0, 1)    爆炸起点：已损 85% 时顶到封顶
---   arg  = x^p，p<1 → 前期抬得快；钳到 0.999 防 tan 发散
---   加成 = 100 * min(tan(pi/2 * arg), 封顶)
+-- 背嵬骑军「越残越猛」曲线
+--   整条曲线由一个有理函数给出，不再分段、没有平台和折点：
+--     N    = 已损^A + C * 已损^E
+--     加成 = 16383 * N / (N + K * (1 - 已损)^B)
+--   参数按「已损 80% 前接近今天之前的 X2 曲线、85% 附近到 +3000%、
+--   之后继续升到 +16383%」拟合，并把低已损段压低（起步更缓）：
+--   5% +11.5%、10% +22.9%、25% +63.6%。
+--   16383% = SPUEAddCombatBonus 的 14 位二进制晋升上限。
+--   参考值：50% +180.8%，75% +786.3%，80% +1455.8%，85% +3046.7%，
+--           90% +6470.2%，95% +11810.6%，98% +14875.0%，100% +16383%
 --------------------------------------------------------------
-local BEIWEI_D0 = 0.85
-local BEIWEI_CAP = 30.0
-local BEIWEI_P = 0.7
+local BEIWEI_MAX_BONUS = 16383.0
+local BEIWEI_A = 0.9144928078663968
+local BEIWEI_E = 13.762265507280805
+local BEIWEI_C = 21.603218681495537
+local BEIWEI_B = 1.0252616520568172
+local BEIWEI_K = 97.03423910551531
 -- 战力里已包含曲线加成；「战后追伤」按用户要求保留（同一条曲线，再乘一次伤害）
 local BEIWEI_EXTRA_DAMAGE = true
 
@@ -97,9 +105,9 @@ function GetBeiWeiBonusPercent(pUnit)
 	if maxhp == nil or maxhp <= 0 then return 0 end
 	local lost = 1 - hp / maxhp
 	if lost <= 0 then return 0 end            -- 满血：不给加成
-	local x = math.min(lost / BEIWEI_D0, 1.0)
-	local arg = math.min(x ^ BEIWEI_P, 0.999)
-	return 100 * math.min(math.tan(math.pi * arg / 2), BEIWEI_CAP)
+	if lost >= 1 then return BEIWEI_MAX_BONUS end
+	local n = (lost ^ BEIWEI_A) + BEIWEI_C * (lost ^ BEIWEI_E)
+	return BEIWEI_MAX_BONUS * n / (n + BEIWEI_K * ((1 - lost) ^ BEIWEI_B))
 end
 
 function RefreshBeiWeiBonus(pUnit)
