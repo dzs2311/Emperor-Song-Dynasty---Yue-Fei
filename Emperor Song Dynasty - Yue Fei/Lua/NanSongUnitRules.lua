@@ -8,6 +8,10 @@ include("PlotIterators")
 -- SP Code
 include("UtilityFunctions")
 
+-- MPDLL unified switch for the DB/DLL migration. When enabled, the native
+-- damaged-combat curve handles the BeiWei combat bonus and extra damage.
+local YFS_DB_DLL = (Game.IsCustomModOption ~= nil) and Game.IsCustomModOption("YFS_DB_DLL") or false
+
 -- SaveUtils
 WARN_NOT_SHARED = false; include( "SaveUtils" ); MY_MOD_NAME = "NanSong_YueFei";
 
@@ -92,7 +96,7 @@ local BEIWEI_C = 21.603218681495537
 local BEIWEI_B = 1.0252616520568172
 local BEIWEI_K = 97.03423910551531
 -- 战力里已包含曲线加成；「战后追伤」按用户要求保留（同一条曲线，再乘一次伤害）
-local BEIWEI_EXTRA_DAMAGE = true
+local BEIWEI_EXTRA_DAMAGE = not YFS_DB_DLL
 
 function GetBeiWeiBonusPercent(pUnit)
 	if pUnit == nil then return 0 end
@@ -107,6 +111,7 @@ function GetBeiWeiBonusPercent(pUnit)
 end
 
 function RefreshBeiWeiBonus(pUnit)
+	if YFS_DB_DLL then return end
 	if pUnit == nil or pUnit:IsDead() then return end
 	if not pUnit:IsHasPromotion(BeiWeiCavalryID) then return end
 	SPUEAddCombatBonus(pUnit, GetBeiWeiBonusPercent(pUnit))

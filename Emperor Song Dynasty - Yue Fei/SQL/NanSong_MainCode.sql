@@ -9,6 +9,7 @@ UPDATE CustomModOptions SET Value = 1 WHERE Name = 'ROG_CORE';						-- 开启单
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'EVENTS_UNIT_DO_TURN';			-- 开启单位过回合事件
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'GLOBAL_EXCLUDE_FROM_GIFTS';		-- 开启城邦赠送豁免
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'PROMOTION_AURA_PROMOTION';		-- 开启光环
+INSERT OR REPLACE INTO CustomModOptions (Name, Value) VALUES ('YFS_DB_DLL', 1);		-- 新宋王朝 DB/DLL 迁移统一开关
 --==========================================================================================================================
 -- Civilizations
 --==========================================================================================================================
@@ -642,3 +643,14 @@ INSERT INTO Building_BuildingsNeededGlobal
 		(BuildingType, 				PreBuildingType)
 VALUES	('BUILDING_SONG_LIUSHOUSI',	'BUILDING_YUYING');
 
+--==========================================================================================================================
+-- 背嵬骑军 越残越猛（MPDLL damaged combat curve）
+-- 初始数据保留最初版 tan 曲线，后续仅改这一行数据即可切换到新曲线
+--==========================================================================================================================
+INSERT INTO UnitCombat_DamagedCurves
+		(Type, 						FormulaType,	MaxBonus,	Shift,	Scale,	A,	E,	C,	B,	K)
+VALUES	('YFS_BEIWEI_DAMAGE_CURVE',	'TAN_ORIGINAL',	16383,		0.01,	100.0,	0.0,	0.0,	0.0,	0.0,	0.0);
+
+INSERT INTO UnitPromotions_DamagedCombat
+		(PromotionType,			CurveType,					Combat,	ExtraDamage,	ExtraDamageCap)
+VALUES	('PROMOTION_YUEJIAJUN',	'YFS_BEIWEI_DAMAGE_CURVE',	1,		1,				50000);
