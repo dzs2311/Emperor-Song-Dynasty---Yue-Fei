@@ -200,6 +200,8 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_YUEJIAJUN</PediaEntry>
 			<CannotBeChosen>true</CannotBeChosen>
+			<UnitNameKey>TXT_KEY_UNIT_BEIWEI_CAVALRY_NAME0</UnitNameKey>
+			<UnitNamePriority>1</UnitNamePriority>
 		</Row>
 		<!--赤心队：金吾纛旓！-->
 		<Row>
@@ -212,6 +214,8 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_CHIXINDUI1</PediaEntry>
 			<CannotBeChosen>true</CannotBeChosen>
+			<UnitNameKey>TXT_KEY_UNIT_CHIXIN_CAVALRY_NAME0</UnitNameKey>
+			<UnitNamePriority>1</UnitNamePriority>
 			<AuraPromotionType>PROMOTION_CHIXINDUI1_EFFECT</AuraPromotionType>
 			<AuraPromotionRange>3</AuraPromotionRange>
 			<AuraPromotionRangeAIBonus>2</AuraPromotionRangeAIBonus>

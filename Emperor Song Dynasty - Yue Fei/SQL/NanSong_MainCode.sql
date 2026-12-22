@@ -345,7 +345,7 @@ VALUES		('SND_LEADER_MUSIC_YFS_YUEFEI_PEACE', 	'NanSongPeace', 	'DynamicResident
 ------------------------------
 -- Audio_2DSounds
 ------------------------------	
-INSERT INTO Audio_2DSounds 
+INSERT INTO Audio_2DSounds
 			(ScriptID, 										SoundID, 								SoundType, 		MinVolume, 	MaxVolume,	IsMusic,	Looping)
 VALUES		('AS2D_LEADER_MUSIC_YFS_YUEFEI_PEACE', 			'SND_LEADER_MUSIC_YFS_YUEFEI_PEACE', 	'GAME_MUSIC', 	40, 		40, 		1, 			0),
 			('AS2D_LEADER_MUSIC_YFS_YUEFEI_WAR', 			'SND_LEADER_MUSIC_YFS_YUEFEI_WAR', 		'GAME_MUSIC',	32, 		32, 		1,			0);
@@ -635,5 +635,10 @@ INSERT INTO Audio_2DSounds
 VALUES	('AS2D_EVENT_MARKET_FINISH',			'SND_EVENT_MARKET_FINISH',		'GAME_SFX', 	0.0,					60, 		60, 		0, 		 0),
 		('AS2D_EVENT_MARKET_START', 			'SND_EVENT_MARKET_START', 		'GAME_SFX', 	-1.0,					100, 		100, 		0, 		 0);
 
-
+--==========================================================================================================================
+-- Building prerequisites (MPDLL Building_BuildingsNeededGlobal)
+--==========================================================================================================================
+INSERT INTO Building_BuildingsNeededGlobal
+		(BuildingType, 				PreBuildingType)
+VALUES	('BUILDING_SONG_LIUSHOUSI',	'BUILDING_YUYING');
 

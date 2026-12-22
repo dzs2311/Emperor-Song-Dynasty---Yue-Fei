@@ -401,20 +401,6 @@ end
 -- 原文链接：https://blog.csdn.net/arisking/article/details/99209292
 
 ----------------------------------------------------------------------------------------------------------------------------
--- 御营解锁东京留守司
-----------------------------------------------------------------------------------------------------------------------------
-function SongWonder(iPlayer, iCity, iBuilding)
-	if (iBuilding == GameInfoTypes.BUILDING_SONG_LIUSHOUSI) then
-		local player = Players[iPlayer]
-		if player:CountNumBuildings(GameInfoTypes["BUILDING_YUYING"]) > 0 then
-			return true
-		end  
-		return false
-	end
-	return true
-end
-GameEvents.CityCanConstruct.Add(SongWonder)
-----------------------------------------------------------------------------------------------------------------------------
 -- 制置使司生产单位
 ----------------------------------------------------------------------------------------------------------------------------
 function SongGoldenAgeUnit(iPlayer, iCity, iUnit, bGold, bFaith)	
