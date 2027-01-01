@@ -3,40 +3,46 @@ using Firaxis.Framework;using Firaxis.Framework.Granny;using NexusBuddy.GrannyWr
 unsafe class Ship{
 static string str(int ptr){return Marshal.PtrToStringAnsi((IntPtr)ptr);}
 [STAThread]static void Main(string[] args){try{Available.Startup("Civ5");Context.Add(new GrannyContext()); Context.Add(new ProjectConfig());
-var ctx=Context.Get<GrannyContext>();ctx.LoadStringDatabase(Path.GetFullPath("unitmodels_stringdatabase.gsd"));
+var ctx=Context.Get<GrannyContext>();ctx.LoadStringDatabase(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"unitmodels_stringdatabase.gsd"));
 var file=ctx.LoadGrannyFile(args[0]);var model=file.Models[0];var sk=model.Skeleton;
 var mesh=new GrannyMeshWrapper(file.Meshes.First());var info=mesh.getMeshInfo();
-if(args.Length>1 && args[1]=="tiger"){
- Bind(file.Meshes.First().MaterialBindings[0],"YF_FeihuTeak.dds",true);
- file.Filename=Path.GetFullPath("YF_FeihuTeak.gr2");file.Source="Tool";file.Save();
- var tiger=ctx.LoadGrannyFile(file.Filename);
- Bind(tiger.Meshes.First().MaterialBindings[0],"YF_FeihuTeak.dds",false);
- return;
-}
-if(info.vertices.Count!=(args.Length>1 && args[1]=="check"?47053-19055+File.ReadAllLines("frame.txt").Length:47053) || info.bytesPerVertex!=40 || sk.Bones[1].Name!="Bone_Root")throw new Exception("unexpected hull");
+bool tiger=Path.GetFileName(args[0]).IndexOf("Small",StringComparison.OrdinalIgnoreCase)>=0 ||
+ Path.GetFileName(args[0]).Contains("Feihu");
+int axes=tiger?2:6;
+string output=tiger?"YF_FeihuTeak":"../output/YF_Wheel";
+int sourceCount=tiger?6766:47053;
+int coverCount=tiger?0:288;
+string[] clips=tiger?new[]{"Run","Stop"}:new[]{"Run","Charge","Stop"};
+if(info.vertices.Count!=(args.Length>1 && args[1]=="check"?sourceCount-File.ReadAllLines("skip.txt").Length+File.ReadAllLines("frame.txt").Length:sourceCount) || info.bytesPerVertex!=40 || sk.Bones[1].Name!="Bone_Root")throw new Exception("unexpected hull");
 if(args.Length==1){
  File.WriteAllLines("pts",info.vertices.Select(v=>string.Join(" ",v.position)));
  File.WriteAllLines("tri",info.triangles.Select(t=>string.Join(" ",t)));return;
 }
 if(args[1]=="check"){
- if(info.boneBindings.Count!=8||info.vertices.Count(v=>v.boneIndices[0]>=2)!=File.ReadAllLines("rig.txt").Take(6).Sum(l=>l.Split(' ').Length-3))throw new Exception("weights");
+ if(info.boneBindings.Count!=axes+2||info.vertices.Count(v=>v.boneIndices[0]>=2)!=File.ReadAllLines("rig.txt").Take(axes).Sum(l=>l.Split(' ').Length-3))throw new Exception("weights");
  File.WriteAllLines("normals.txt",info.vertices.Select(v=>string.Join(" ",v.normal.Concat(v.uv))));
  if(mesh.getNumMaterialBindings()!=1 || mesh.getGroup0TriCount()*3!=mesh.getNumIndices16()+mesh.getNumIndices())throw new Exception("topology");
  Bind(file.Meshes.First().MaterialBindings[0],"YF_PaddleTeak.dds",false);
  File.WriteAllLines("faces.txt",info.triangles.Select(t=>string.Join(" ",t)));
  File.WriteAllLines("vertices.txt",info.vertices.Select(v=>string.Join(" ",v.position)));
  var lines=File.ReadAllLines("rig.txt");
- foreach(var key in new[]{"Run","Charge","Stop"}){
- var anim=ctx.LoadGrannyFile(Path.GetFullPath("../output/YF_Wheel_"+key+".gr2")).Animations[0];
+ foreach(var key in clips){
+ var anim=ctx.LoadGrannyFile(Path.GetFullPath(output+"_"+key+".gr2")).Animations[0];
+ if(tiger && key=="Run"){
+  using(var stream=new StreamWriter("motion.txt")){
+   for(int j=0;j<40;j++)foreach(string bone in new[]{"Bone_Root","YF_Paddle_00"})
+    stream.WriteLine(string.Join(" ",anim.SampleBone(model,bone,anim.Duration*j/40f)));
+  }
+ }
  double error=0;
  for(int j=0;j<48;j+=4){
  float time=anim.Duration*j/48f;
- var r=anim.SampleBone(model,"Bone_Root",time);for(int i=0;i<6;i++){
+ var r=anim.SampleBone(model,"Bone_Root",time);for(int i=0;i<axes;i++){
  var a=anim.SampleBone(model,"YF_Paddle_"+i.ToString("D2"),time);
  var pos=lines[i].Split(' ').Take(3).Select(float.Parse).ToArray();
  double u=j/48.0,angle=Math.PI*(key=="Stop"?0.5*u*(2-u):2*u);
  for(int c=0;c<3;c++){
- double expected=r[12+c]+pos[1]*r[4+c]+pos[2]*r[8+c];
+ double expected=r[12+c]+(pos[1]+sk.Bones[1].InverseWorldTransform[13])*r[4+c]+pos[2]*r[8+c];
  error=Math.Max(error,Math.Abs(a[12+c]-expected));
  error=Math.Max(error,Math.Abs(a[4+c]-Math.Cos(angle)*r[4+c]-Math.Sin(angle)*r[8+c]));
  }
@@ -47,23 +53,23 @@ if(args[1]=="check"){
 }
 var rig=File.ReadAllLines("rig.txt").Select(l=>l.Split(' ').Select(float.Parse).ToArray()).ToArray();
 var w=new GrannySkeletonWrapper(sk);int nb=w.getNumBones();
-if(rig.Length!=8 || mesh.getNumBoneBindings()!=2)throw new Exception("binding count");
-byte* bones=expand(w.getBonesPtr(),nb,8,152);w.setNumBones(nb+8);
-byte* bindings=expand(mesh.getBoneBindingsPtr(),2,6,36);mesh.setNumBoneBindings(8);
+if(rig.Length!=axes+2 || mesh.getNumBoneBindings()!=2)throw new Exception("binding count");
+byte* bones=expand(w.getBonesPtr(),nb,axes+2,152);w.setNumBones(nb+axes+2);
+byte* bindings=expand(mesh.getBoneBindingsPtr(),2,axes,36);mesh.setNumBoneBindings(axes+2);
 byte* raw=*(byte**)mesh.getVerticesPtr();
-for(int i=0;i<8;i++){
+for(int i=0;i<axes+2;i++){
  byte* b=bones+152*(nb+i);*(int*)b=name(i);*(int*)(b+4)=1;*(int*)(b+8)=1;
  float* p=(float*)(b+12);p[6]=p[7]=p[11]=p[15]=1;
  var inv=sk.Bones[1].InverseWorldTransform;
  for(int j=0;j<16;j++)p[16+j]=inv[j];
  for(int j=0;j<3;j++){
-  p[j]=rig[i][0]*inv[j]+rig[i][1]*inv[4+j]+rig[i][2]*inv[8+j];
+  p[j]=(tiger?inv[12+j]:0)+rig[i][0]*inv[j]+rig[i][1]*inv[4+j]+rig[i][2]*inv[8+j];
   p[28+j]-=p[j];
  }
  p[32]=1;
- if(i>=6)continue;
+ if(i>=axes)continue;
  int* bind=(int*)(bindings+36*(2+i));*bind=name(i);
- for(int j=1;j<=6;j++)((float*)bind)[j]=(j<=3?-1:1)*(j%3==1?58:12);
+ for(int j=1;j<=6;j++)((float*)bind)[j]=(j<=3?-1:1)*(j%3==1?(tiger?60:58):(tiger?18:12));
 
 }
 // Reclaim original wheel slots, then append the remaining quads.
@@ -77,7 +83,7 @@ mesh.setNumVertices(nv+added);
 var cover=File.ReadAllLines("cover.txt").Select(int.Parse).ToArray();
 var panels=File.ReadAllLines("panels.txt");
 var removed=new HashSet<int>(cover);
-if(removed.Count!=288 || panels.Length!=288 || cover.Any(i=>i<0||i>=nv))throw new Exception("cover layout");
+if(removed.Count!=coverCount || panels.Length!=coverCount || cover.Any(i=>i<0||i>=nv))throw new Exception("cover layout");
 removed.UnionWith(File.ReadAllLines("skip.txt").Select(int.Parse));
 var targets=cover.Concat(pool).Concat(Enumerable.Range(nv,added)).ToArray();
 var rows=panels.Concat(frame).ToArray();
@@ -85,7 +91,7 @@ for(int i=0;i<rows.Length;i++){
  var row=rows[i].Split(' ').Select(float.Parse).ToArray();
  float* dst=(float*)(raw+40*targets[i]);
  for(int k=0;k<8;k++)dst[k<3?k:k+2]=row[k];
- ((int*)dst)[3]=255; ((int*)dst)[4]=row.Length==9?(int)row[8]:0;
+ ((int*)dst)[3]=255; ((int*)dst)[4]=row.Length==9?(int)row[8]:(tiger?1:0);
 }
 bool shorts=mesh.getNumIndices16()==ni;
 if(!shorts && mesh.getNumIndices()!=ni)throw new Exception("index format");
@@ -110,28 +116,28 @@ if(shorts)mesh.setNumIndices16(ni+extra);else mesh.setNumIndices(ni+extra);
 mesh.setGroup0TriCount(faces.Count/3);
 for(int i=0;i<nv+added;i++){
  float* vert=(float*)(raw+40*i);
- vert[8]=raw[40*i+16]>=2?.5f+.25f*vert[8]:Math.Max(.00025f,.5f*vert[8]);
+ vert[8]=raw[40*i+16]>=2?.5f+.25f*vert[8]:Math.Min(tiger?.49975f:1f,Math.Max(.00025f,.5f*vert[8]));
  if(raw[40*i+16]>=2)vert[9]*=.5f;
 }
 Bind(file.Meshes.First().MaterialBindings[0],"YF_PaddleTeak.dds",true);
-file.Filename=Path.GetFullPath("../output/YF_Wheel.gr2");file.Source="Tool";file.Save();
+file.Filename=Path.GetFullPath(output+".gr2");file.Source="Tool";file.Save();
 int clip=0;
 foreach(var path in args.Skip(1)){
  var af=ctx.LoadGrannyFile(Path.GetFullPath(path));var fw=new GrannyFileWrapper(af);
  int* an=(int*)**(int**)fw.getAnimationsPtr();int* tg=(int*)*(int*)an[5];
  float duration=af.Animations[0].Duration;
- int ct=tg[3];int* tr=(int*)expand((IntPtr)(tg+4),ct,6,32);tg[3]+=6;
+ int ct=tg[3];int* tr=(int*)expand((IntPtr)(tg+4),ct,axes,32);tg[3]+=axes;
  int identity=0;
  for(int i=0;i<ct;i++)if(*(byte*)tr[i*8+7]==2)identity=tr[i*8+6];
  if(identity==0)throw new Exception("missing identity");
  int schema=curveSchema(identity);
- for(int i=0;i<6;i++){
+ for(int i=0;i<axes;i++){
   int* t=tr+8*(ct+i);*t=name(i);
   float* p=(float*)(bones+152*(nb+i)+12);
-  t[2]=t[4]=schema;t[5]=curve(2,3,duration,p,clip);t[3]=curve(49,4,duration,p,clip);
+  t[2]=t[4]=schema;t[5]=curve(2,3,duration,p,clips[clip]=="Stop"?2:clip);t[3]=curve(49,4,duration,p,clips[clip]=="Stop"?2:clip);
   t[6]=identity;t[7]=(int)zero(4);*(int*)t[7]=2+(9<<16);
  }
- af.Filename=Path.GetFullPath("../output/YF_Wheel_"+new[]{"Run","Charge","Stop"}[clip]+".gr2");af.Source="Tool";af.Save();
+ af.Filename=Path.GetFullPath(output+"_"+clips[clip]+".gr2");af.Source="Tool";af.Save();
  Console.WriteLine(af.Filename+" "+duration);clip++;
 }
 }catch(Exception e){Console.WriteLine(e);Environment.Exit(1);}}

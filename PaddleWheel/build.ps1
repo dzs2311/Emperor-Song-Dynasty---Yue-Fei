@@ -21,11 +21,24 @@ if($LASTEXITCODE){throw 'parts'}
 if($LASTEXITCODE){throw 'export'}
 .\Wheel.exe (Resolve-Path ..\output\YF_Wheel.gr2).Path check
 if($LASTEXITCODE){throw 'sample'}
-.\Wheel.exe "$m\PWS_Chinese_Small.gr2" tiger
-if($LASTEXITCODE){throw "tiger"}
+
 py ..\verify_panels.py
 if($LASTEXITCODE){throw "panels"}
 Set-Location ..
+& C:\ProgramData\Anaconda3\python.exe ..\..\..\CivV2k4kMod\tools\fpk.py "$g\Resource\Common\UnitModels.fpk" --match 'barbarian_galley_(stop_)?run.gr2|fx_triggers_barbarian_galley.ftsxml' --extract work\feihu
+if($LASTEXITCODE){throw 'galley'}
+Set-Location work\feihu
+..\Wheel.exe "$m\PWS_Chinese_Small.gr2"
+if($LASTEXITCODE){throw 'feihu mesh'}
+py ..\..\feihu.py
+if($LASTEXITCODE){throw 'feihu parts'}
+..\Wheel.exe "$m\PWS_Chinese_Small.gr2" barbarian_galley_run.gr2 barbarian_galley_stop_run.gr2
+if($LASTEXITCODE){throw 'feihu export'}
+..\Wheel.exe (Resolve-Path YF_FeihuTeak.gr2).Path check
+if($LASTEXITCODE){throw 'feihu sample'}
+py ..\..\verify_feihu.py
+if($LASTEXITCODE){throw "feihu geometry"}
+Set-Location ..\..
 py package.py "$m"
 if($LASTEXITCODE){throw 'package'}
 py oak.py

@@ -5,7 +5,8 @@ out=Path('Release')
 out.mkdir(exist_ok=True)
 mf=next(src.glob('*.modinfo'))
 mod=ET.parse(mf)
-mod.find('Properties/Name').text='岳飞 · 车船水轮测试（朱红双轮圈长桨版）'
+mod.find('Properties/Name').text='岳飞 · 车船与飞虎战船（朱红双轮圈）'
+mod.find('Properties/Description').text='车船与飞虎战船的明轮动画和尾流，需新宋王朝 - 岳飞。'
 sql="""CREATE TRIGGER IF NOT EXISTS YF_Guard_OnInsert AFTER INSERT ON ArtDefine_UnitMemberInfos
 WHEN NEW.Type='ART_DEF_UNIT_MEMBER_SP_U_PWS'
 BEGIN
@@ -29,25 +30,43 @@ for node in mod.findall('Files/File'):
  node.text=target.name
  node.set('md5',hashlib.md5(target.read_bytes()).hexdigest().upper())
 models=Path('../Emperor Song Dynasty - Yue Fei/Art/Units/Models/PWS')
-shutil.copyfile(next(models.glob('*diff*.dds')),out/'YF_FeihuTeak.dds')
-shutil.copyfile('work/YF_FeihuTeak.gr2',out/'YF_FeihuTeak.gr2')
+tiger=Path('work/feihu')
+extras=['YF_FeihuTeak'+suffix for suffix in ('.gr2','_Run.gr2','_Stop.gr2')]
+for filename in extras:shutil.copyfile(tiger/filename,out/filename)
+tr=ET.parse(tiger/'fx_triggers_barbarian_galley.ftsxml')
+events=tr.find('triggers')
+seq=max(int(t.get('id')) for t in events)
+for ec in ('1400','1120'):
+ for j in (2,3):
+  seq+=1
+  ET.SubElement(events,'trigger',type='FTimedTriggerEffect',id=str(seq),time='0',duration='1',repeat='0',
+                ec=ec,track='2',tier='0',event='ART_DEF_VEFFECT_WAKE_TRAIL_SM_01',bone='YF_Paddle_%02d'%j)
+tr.write(out/'YF_FeihuTeak.ftsxml')
 shutil.copyfile('work/YF_PaddleTeak.dds',out/'YF_PaddleTeak.dds')
-for name,path,texture in [('YF_Teak12',out/'YF_Teak12.fxsxml','YF_PaddleTeak.dds'),('YF_FeihuTeak',models/'PWS_Chinese_Small.fxsxml','YF_FeihuTeak.dds')]:
+for name,path,texture in [('YF_Teak12',out/'YF_Teak12.fxsxml','YF_PaddleTeak.dds'),('YF_FeihuTeak',models/'PWS_Chinese_Small.fxsxml','YF_PaddleTeak.dds')]:
  actor=out/(name+'.fxsxml')
  fx=ET.parse(path)
+ if name=='YF_FeihuTeak':
+  for node in fx.findall('Animation'):
+   key={'1400, 1120':'Run','1440':'Stop'}.get(node.get('ec'))
+   if key:node.set('file',name+'_'+key+'.gr2')
+  fx.find('TimedTrigger').set('file',name+'.ftsxml')
+  for j in range(4):ET.SubElement(fx.find('BoneUsage'),'Bone',name='YF_Paddle_%02d'%j)
  fx.find('Mesh').set('file',name+'.gr2')
  fx.getroot().insert(1,ET.Element('Texture',file=texture))
  fx.getroot()[1].tail='\n\t'
  fx.write(actor)
  actor.write_bytes(actor.read_bytes().replace(b'\r\n',b'\n'))
 files=mod.find('Files')
-for name in ['YF_FeihuTeak.gr2','YF_FeihuTeak.fxsxml','YF_FeihuTeak.dds','YF_PaddleTeak.dds']:
+for name in extras+['YF_FeihuTeak.fxsxml','YF_FeihuTeak.ftsxml','YF_PaddleTeak.dds']:
  ET.SubElement(files,'File',{'import':'1'}).text=name
 for entry in files:entry.set('md5',hashlib.md5((out/entry.text).read_bytes()).hexdigest().upper())
 mod.write(out/mf.name,encoding='utf-8',xml_declaration=True)
 manifest=out/mf.name
 manifest.write_bytes(manifest.read_bytes().replace(b'\r\n',b'\n'))
-for n in ET.parse(out/'YF_Teak12.fxsxml').iter():
- f=n.get('file','')
- if f.startswith('YF_'):assert (out/f).is_file()
+for actor in out.glob('*.fxsxml'):
+ for node in ET.parse(actor).iter():
+  f=node.get('file','')
+  if f.startswith('YF_'):assert (out/f).is_file()
+assert set(f.name for f in out.iterdir())=={mf.name}|{e.text for e in files}
 print('SQL and resources OK')

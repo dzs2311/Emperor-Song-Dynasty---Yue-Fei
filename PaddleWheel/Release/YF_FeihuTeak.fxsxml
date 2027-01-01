@@ -1,6 +1,6 @@
 <Asset>
 	<Mesh file="YF_FeihuTeak.gr2" />
-	<Texture file="YF_FeihuTeak.dds" />
+	<Texture file="YF_PaddleTeak.dds" />
 	<Animation file="Barbarian_Galley_IdleA.gr2" ec="1000" />
 	<Animation file="Barbarian_Galley_FidgetA.gr2" ec="1040" />
 	<Animation file="Barbarian_Galley_IdleA_Trans_IdleB.gr2" ec="1020" />
@@ -15,8 +15,8 @@
 	<Animation file="Barbarian_Galley_Combat_Ready.gr2" ec="1600" />
 	<Animation file="Barbarian_Galley_Combat_Ready_Idle.gr2" ec="1620" />
 	<Animation file="Barbarian_Galley_Combat_Ready_Idle_Trans_IdleA.gr2" ec="1640" />
-	<Animation file="Barbarian_Galley_Run.gr2" ec="1400, 1120" />
-	<Animation file="Barbarian_Galley_Stop_Run.gr2" ec="1440" />
+	<Animation file="YF_FeihuTeak_Run.gr2" ec="1400, 1120" />
+	<Animation file="YF_FeihuTeak_Stop.gr2" ec="1440" />
 	<Animation file="Barbarian_Galley_AttackA.gr2" ec="1100, 1160, 1180" />
 	<Animation file="Barbarian_Galley_AttackB.gr2" ec="2100, 2160, 2180" />
 	<Animation file="Barbarian_Galley_Victory.gr2" ec="1800" />
@@ -32,7 +32,7 @@
 	<Texture file="Environment_Steel_Sharp_64.dds" />
 	<Texture file="Battle_Galley_DIFF.dds" />
 	<Texture file="Barbarian_Galley_SREF.dds" />
-	<TimedTrigger file="FX_Triggers_Barbarian_Galley.ftsxml" />
+	<TimedTrigger file="YF_FeihuTeak.ftsxml" />
 	<StateMachine file="SHIPS_STATE_01.fsmxml" />
 	<StateMachine file="SHIPS_STATE_01.fsmxml" />
 	<AnimGraph file="BOMBARD_DEFEND_LOOP_GRAPH.dge" />
@@ -69,5 +69,5 @@
 		<Bone name="fx_PROJECTILE_R_01" />
 		<Bone name="fx_PROJECTILE_L_02" />
 		<Bone name="fx_PROJECTILE_L_05" />
-	</BoneUsage>
+	<Bone name="YF_Paddle_00" /><Bone name="YF_Paddle_01" /><Bone name="YF_Paddle_02" /><Bone name="YF_Paddle_03" /></BoneUsage>
 </Asset>
