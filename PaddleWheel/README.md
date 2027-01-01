@@ -16,3 +16,9 @@ Release 是窄轮十二叶版独立附加模组。将整个 Release 文件夹复
 ## 本机重建
 
 PowerShell 7 执行 ./build.ps1 生成 Release。依赖本机 Firaxis x86 工具、NexusBuddy、游戏 Expansion2Models.fpk 和 fpk.py。路径在脚本顶部。work 是忽略的中间目录。Wheel.cs 使用当前版 Granny 的 32 位结构和车船专属顶点布局，不能直接套用飞虎战船。
+
+## 深浅木纹十二叶
+
+oak.py 生成 YF_Oak.dds，水轮使用第二个材质组。桨叶按 30° 深浅交错，相邻轮组初始角相差 10°。verify_panels.py 回读模型检查每片桨叶的纹理区和角度。游戏内需观察材质组渲染、远景亮度和水面遮挡。
+
+预览需在 work 中按 Wheel.cs 的编译方式编译 Sample.cs，复制相同的 exe.config，并用 Sample.exe 加载 Release/YF_Slim12.gr2 的绝对路径。回到本目录运行 preview.py（NumPy、Numba、Pillow）。镜头跟随船身，示意水面不包含游戏粒子。

@@ -26,5 +26,7 @@ if($LASTEXITCODE){throw "panels"}
 Set-Location ..
 py package.py "$m"
 if($LASTEXITCODE){throw 'package'}
+py oak.py
+if($LASTEXITCODE){throw 'oak'}
 py guard_deploy.py
 if($LASTEXITCODE){throw 'release'}

@@ -1,5 +1,6 @@
 <Asset>
 	<Mesh file="YF_Slim12.gr2" />
+	<Texture file="YF_Oak.dds" />
 	<Animation file="U_Venetian_Galleass_IdleA.gr2" ec="1000" />
 	<Animation file="U_Venetian_Galleass_FidgetA.gr2" ec="1040" />
 	<Animation file="U_Venetian_Galleass_IdleA_Trans_IdleB.gr2" ec="1020" />

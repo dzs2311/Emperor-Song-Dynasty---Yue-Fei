@@ -14,6 +14,7 @@ def bounds(g):return [round(y,2) for xs in zip(*(v[i] for i in g)) for y in (min
 parts=[g for g in groups.values() if len(g) in (19,20,78,104,112) and abs(bounds(g)[0])>42 and bounds(g)[4]<9]
 hubs=sorted([sum(v[i][1] for i in g)/len(g) for g in parts if len(g)==78 and v[g[0]][0]>0])
 assert len(hubs)==12
+from math import atan2,pi,cos,sin,hypot
 skip=[]
 paint=[]
 out=list(v)
@@ -54,13 +55,19 @@ with open('rig.txt','w') as f:
       radius=start+(end-start)*(abs(x)-lo)/(hi-lo)
      else:
       radius=44.15+(abs(x-.085)-42.78)*1.52
-     out[i]=(sign*radius,centre+(y-cy)*1.75,5.1+(z-cz)*1.75)
-     if len(g)!=44:
-      # Pale rim, warm timber paddles, contrasting bronze hub.
-      if len(g)==112: uv=(.849+(y-cy)*.009,.59+(z-cz)*.009)
-      elif blade: uv=((205+8*(abs(x)-44))/1024,(526.6+.18*(z-cz))/1024)
-      else: uv=((180+4*(y-cy))/1024,(524.7+.18*(z-cz))/1024)
-      paint.append((i,*uv))
+     # Rotate each rigid wheel in bind space, keeping its axle fixed.
+     dy,dz=y-cy,z-cz
+     phase=(j//2)*pi/18
+     out[i]=(sign*radius,centre+1.75*(dy*cos(phase)-dz*sin(phase)),5.1+1.75*(dy*sin(phase)+dz*cos(phase)))
+     if blade:
+      angle=atan2(sum(v[h][2]-cz for h in g),sum(v[h][1]-cy for h in g))
+      tile=round(angle*6/pi)%12
+      u=.10+.8*(hypot(dy,dz)-.65)/5.05
+      w=.10+.8*(abs(x)-lo)/(hi-lo)
+     else:
+      tile={112:12,104:15,78:13,44:14}[len(g)]
+      u,w=.5+dy*.077,.5+dz*.077
+     paint.append((i,(tile%4+u)/4,(tile//4+w)/4,phase,1.52 if len(g)!=44 else (end-start)/(hi-lo)))
      ids.append(i)
   print(0,centre,5.1,*ids,file=f)
  for x in (-46,46):print(x,-42,0,file=f)

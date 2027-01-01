@@ -42,16 +42,20 @@ skip={i for i, in read('skip',int)}
 used={j for t in faces for j in t}
 assert not skip.intersection(used)
 paint=read('paint')
-for i,u,w in paint:
+for i,u,w,phase,scale in paint:
  assert int(i) in used and dist(n[int(i)][3:],(u,w))<1e-5
-assert len([i for i,u,w in paint if u>.7])==12*2*112
+assert len([i for i,u,w,_,_ in paint if u<.25 and w>.75])==12*2*112
 print(len(paint),'painted vertices verified')
 # Verify all 12 blade directions on each side from the saved mesh and its blade UV band.
 from math import atan2, pi
-blades={int(i) for i,u,w in paint if .512<w<.516 and u<.4}
-for _,y,z,*ids in rig:
+blades={int(i):int(u*4)+4*int(w*4) for i,u,w,_,_ in paint if w<.75}
+for k,(_,y,z,*ids) in enumerate(rig):
  for sign in (-1,1):
-  sectors={round(atan2(v[i][2]-z,v[i][1]-y)*6/pi)%12 for i in blades.intersection(map(int,ids))
-           if sign*v[i][0]>0 and hypot(v[i][1]-y,v[i][2]-z)>9}
-  assert len(sectors)==12, sectors
-print('12 wheels x 12 blades verified')
+  sectors=set()
+  for i in set(blades).intersection(map(int,ids)):
+   if sign*v[i][0]<=0 or hypot(v[i][1]-y,v[i][2]-z)<9:continue
+   sector=round((atan2(v[i][2]-z,v[i][1]-y)-k*pi/18)*6/pi)%12
+   assert sector==blades[i]
+   sectors.add(sector)
+  assert len(sectors)==12
+print('144 alternating blades verified')

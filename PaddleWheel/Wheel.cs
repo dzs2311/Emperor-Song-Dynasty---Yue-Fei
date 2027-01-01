@@ -14,7 +14,20 @@ if(args.Length==1){
 if(args[1]=="check"){
  if(info.boneBindings.Count!=8||info.vertices.Count(v=>v.boneIndices[0]>=2)!=File.ReadAllLines("rig.txt").Take(6).Sum(l=>l.Split(' ').Length-3))throw new Exception("weights");
  File.WriteAllLines("normals.txt",info.vertices.Select(v=>string.Join(" ",v.normal.Concat(v.uv))));
- File.WriteAllLines("faces.txt",info.triangles.Select(t=>string.Join(" ",t)));File.WriteAllLines("vertices.txt",info.vertices.Select(v=>string.Join(" ",v.position)));
+  // NexusBuddy getMeshInfo exposes only group zero. Read both draw groups.
+ int* top=*(int**)mesh.getPrimaryTopologyPtr();int* grp=(int*)top[1];
+ int total=mesh.getNumIndices16()+mesh.getNumIndices();
+ if(top[0]!=2||grp[3]!=1||grp[4]!=grp[2]||3*(grp[2]+grp[5])!=total)throw new Exception("groups");
+ using(var stream=new StreamWriter("faces.txt")){
+  for(int i=0;i<total;i++){
+   int id=mesh.getNumIndices16()>0?(*(ushort**)mesh.getIndices16Ptr())[i]:(*(int**)mesh.getIndicesPtr())[i];
+   if((info.vertices[id].boneIndices[0]>=2)!=(i>=grp[4]*3))throw new Exception("wrong draw group");
+   stream.Write(id+(i%3==2?"\n":" "));
+  }
+ }File.WriteAllLines("vertices.txt",info.vertices.Select(v=>string.Join(" ",v.position)));
+ var oak=file.Meshes.First().MaterialBindings[1];
+ if(!Enumerable.Range(0,oak.GetParameterSetCount()).Any(i=>oak.GetParameterSet(i).GetParameterValue("BaseTextureMap") as string=="YF_Oak.dds"))throw new Exception("oak texture");
+ Console.WriteLine("Oak material OK "+mesh.getGroup0TriCount()+" + "+grp[5]);
  var lines=File.ReadAllLines("rig.txt");
  foreach(var key in new[]{"Run","Charge","Stop"}){
  var anim=ctx.LoadGrannyFile(Path.GetFullPath("../output/YF_Wheel_"+key+".gr2")).Animations[0];
@@ -52,6 +65,13 @@ foreach(string line in File.ReadLines("paint.txt")){
  int id=(int)uv[0];
  if(id<0||id>=47053)throw new Exception("uv");
  float* vertex=(float*)(raw+40*id);
+ double nx=vertex[5]*1.75/uv[4],ny=vertex[6],nz=vertex[7];
+ double length=Math.Sqrt(nx*nx+ny*ny+nz*nz);
+ if(length>0){
+  vertex[5]=(float)(nx/length);
+  vertex[6]=(float)((ny*Math.Cos(uv[3])-nz*Math.Sin(uv[3]))/length);
+  vertex[7]=(float)((ny*Math.Sin(uv[3])+nz*Math.Cos(uv[3]))/length);
+ }
  vertex[8]=uv[1];vertex[9]=uv[2];
 }
 for(int i=0;i<8;i++){
@@ -93,15 +113,17 @@ for(int i=0;i<rows.Length;i++){
 }
 bool shorts=mesh.getNumIndices16()==ni;
 if(!shorts && mesh.getNumIndices()!=ni)throw new Exception("index format");
-var faces=new List<int>();
+var faces=new List<int>();var timber=new List<int>();
 foreach(var face in info.triangles){
  int count=face.Count(v=>removed.Contains(v));
- if(count==0)faces.AddRange(face);
+ if(count==0){if(raw[40*face[0]+16]>=2)timber.AddRange(face);else faces.AddRange(face);}
  else if(count!=3)throw new Exception("shared hull vertex");
 }
 int[] corners={0,1,2,0,2,3};
 for(int i=0;i<targets.Length;i+=4)
  foreach(int k in corners)faces.Add(targets[i+k]);
+int hullCount=faces.Count/3;
+faces.AddRange(timber);
 extra=faces.Count-ni;
 if(faces.Max()>=65536)throw new Exception("index capacity");
 byte* idx=expand(shorts?mesh.getIndices16Ptr():mesh.getIndicesPtr(),ni,Math.Max(extra,0),shorts?2:4);
@@ -109,8 +131,29 @@ for(int i=0;i<faces.Count;i++){
  if(shorts)((ushort*)idx)[i]=(ushort)faces[i];else ((int*)idx)[i]=faces[i];
 }
 if(shorts)mesh.setNumIndices16(ni+extra);else mesh.setNumIndices(ni+extra);
-mesh.setGroup0TriCount((ni+extra)/3);
-file.Filename=Path.GetFullPath("../output/YF_Wheel.gr2");file.Source="Tool";file.Save();
+// Add a separate draw group so the wheel UVs never sample the hull atlas.
+File.Copy(args[0],"donor.gr2",true);
+var donor=ctx.LoadGrannyFile(Path.GetFullPath("donor.gr2"));
+var mat=donor.Meshes.First().MaterialBindings[0];mat.Name="YF_Oak";
+for(int i=0;i<mat.GetParameterSetCount();i++){
+ var ps=mat.GetParameterSet(i);
+ if(ps.GetParameterValue("BaseTextureMap") is string)ps.SetParameterValue("BaseTextureMap","YF_Oak.dds");
+ if(ps.GetParameterValue("SREFMap") is string)ps.SetParameterValue("SREFMap","blacksref_sref.dds");
+}
+var dm=new GrannyMeshWrapper(donor.Meshes.First());
+int ptr=**(int**)dm.getMaterialBindingsPtr();
+var wrapper=new GrannyFileWrapper(file);
+int nm=wrapper.getNumMaterials();
+int* materials=(int*)expand(wrapper.getMaterialsPtr(),nm,1,4);
+materials[nm]=ptr;wrapper.setNumMaterials(nm+1);
+if(mesh.getNumMaterialBindings()!=1)throw new Exception("source material");
+int* mb=(int*)expand(mesh.getMaterialBindingsPtr(),1,1,4);
+mb[1]=ptr;mesh.setNumMaterialBindings(2);
+int* topo=*(int**)mesh.getPrimaryTopologyPtr();
+int* groups=(int*)expand((IntPtr)(topo+1),1,1,12);
+topo[0]=2;groups[2]=hullCount;groups[3]=1;groups[4]=hullCount;groups[5]=timber.Count/3;
+GC.KeepAlive(donor);
+file.Filename=Path.GetFullPath("../output/YF_Wheel.gr2");file.Source="Tool";file.Save();GC.KeepAlive(donor);
 int clip=0;
 foreach(var path in args.Skip(1)){
  var af=ctx.LoadGrannyFile(Path.GetFullPath(path));var fw=new GrannyFileWrapper(af);
