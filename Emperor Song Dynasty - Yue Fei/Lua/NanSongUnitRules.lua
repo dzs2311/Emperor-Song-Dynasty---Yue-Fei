@@ -390,56 +390,40 @@ function NanSongEffect()
 	--- 歼20踹门效果:10格内驱逐舰、巡洋舰、空军和陆地防空系统瘫痪
 	-----------------------------------------
 	if attUnit:IsHasPromotion(J20PID) then
-    local pTeam = Teams[defPlayer:GetTeam()]
-    if defCity then
-		defCity:ChangeResistanceTurns(1);
-		print("J20 City!");
-    end
-
-    local uniqueRange = 10
-	for dx = -uniqueRange, uniqueRange, 1 do
-	
-		for dy = -uniqueRange, uniqueRange, 1 do
-            local adjPlot = Map.PlotXYWithRangeCheck(plotX, plotY, dx, dy, uniqueRange);
-            if (adjPlot ~= nil) then
-                if adjPlot:IsCity() then
-					local pPlayer = Players[adjPlot:GetPlotCity():GetOwner()]
-					if PlayersAtWar(attPlayer, pPlayer) then
-                    	adjPlot:GetPlotCity():ChangeResistanceTurns(1);
+		-- The range includes the target plot. Count each enemy city once.
+		local uniqueRange = 10
+		local affectedCities = {}
+		for dx = -uniqueRange, uniqueRange do
+			for dy = -uniqueRange, uniqueRange do
+				local adjPlot = Map.PlotXYWithRangeCheck(plotX, plotY, dx, dy, uniqueRange)
+				if adjPlot then
+					local city = adjPlot:GetPlotCity()
+					if city and not affectedCities[city] and PlayersAtWar(attPlayer, Players[city:GetOwner()]) then
+						city:ChangeResistanceTurns(1)
+						affectedCities[city] = true
 					end
-                    print("J20 around City!");
-                end
-                local unitCount = adjPlot:GetNumUnits();
-                if unitCount > 0 then
-                    for i = 0, unitCount-1, 1 do
-                        local pFoundUnit = adjPlot:GetUnit(i);
-						if pFoundUnit then
-						local pPlayer = Players[pFoundUnit:GetOwner()]
-						if PlayersAtWar(attPlayer, pPlayer) then
-						if (pFoundUnit:IsHasPromotion(AntiAirID) or pFoundUnit:GetDomainType() == DomainTypes.DOMAIN_AIR or 
-						pFoundUnit:IsHasPromotion(NavalRangedCruiserUnitID) or pFoundUnit:IsHasPromotion(DestroyerID)) then
-                            pFoundUnit:SetMoves(0);
-                            print("J20 around Unit!");
-                        end
+					for i = 0, adjPlot:GetNumUnits() - 1 do
+						local unit = adjPlot:GetUnit(i)
+						if unit and PlayersAtWar(attPlayer, Players[unit:GetOwner()]) and
+							(unit:IsHasPromotion(AntiAirID) or unit:GetDomainType() == DomainTypes.DOMAIN_AIR or
+							 unit:IsHasPromotion(NavalRangedCruiserUnitID) or unit:IsHasPromotion(DestroyerID)) then
+							unit:SetMoves(0)
 						end
-						end
-                    end
-                end
-            end
-        end
-    end
-    end
-    
-    -- Notification
-    if defPlayer:IsHuman() then
-		local heading = Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_UNIT_US_J20_SHORT")
-		local text = Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_UNIT_US_J20")
-		defPlayer:AddNotification(NotificationTypes.NOTIFICATION_GENERIC , text, heading, plotX, plotY)
-    elseif attPlayer:IsHuman() then
-		local heading = Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_UNIT_ENEMY_J20_SHORT")
-		local text = Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_UNIT_ENEMY_J20")
-		attPlayer:AddNotification(NotificationTypes.NOTIFICATION_GENERIC , text, heading, plotX, plotY)
-    end
+					end
+				end
+			end
+		end
+
+		if defPlayer:IsHuman() then
+			local heading = Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_UNIT_US_J20_SHORT")
+			local text = Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_UNIT_US_J20")
+			defPlayer:AddNotification(NotificationTypes.NOTIFICATION_GENERIC , text, heading, plotX, plotY)
+		elseif attPlayer:IsHuman() then
+			local heading = Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_UNIT_ENEMY_J20_SHORT")
+			local text = Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_UNIT_ENEMY_J20")
+			attPlayer:AddNotification(NotificationTypes.NOTIFICATION_GENERIC , text, heading, plotX, plotY)
+		end
+	end
 	-----------------------------------------------------------------------
 	---- 赤心队：阵亡
 	----------------------------------------------------------------------
