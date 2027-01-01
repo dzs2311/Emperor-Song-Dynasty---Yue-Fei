@@ -1,0 +1,364 @@
+<trigger_system type="FGrannyTimedTriggerSystem">
+  <event_tracks>
+    <event_track ec="1000">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1040">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1160">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1200">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1280">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1400">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1440">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1520">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1560">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1600">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1640">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1800">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2000">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2040">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2160">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2200">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1290">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1020">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1100">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1180">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1220">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1420">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1500">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1540">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1580">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1620">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2020">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2100">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2180">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2220">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1285">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1120">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+  </event_tracks>
+  <triggers>
+    <trigger type="FTimedTriggerTransfer" id="85" time="0.484977335" duration="0" repeat="0" ec="2160" track="3" tier="0" refid="83" speed="0" tangent.x="0.939488947" tangent.y="0.00307936524" tangent.z="0.342565358" />
+    <trigger type="FTimedTriggerTransfer" id="87" time="0.596409" duration="0" repeat="0" ec="2160" track="3" tier="0" refid="81" speed="0" tangent.x="0.942363858" tangent.y="0.00452149427" tangent.z="0.334559143" />
+    <trigger type="FTimedTriggerTransfer" id="62" time="0.676491" duration="0" repeat="0" ec="1180" track="3" tier="0" refid="60" speed="41.1966" tangent.x="-0.9366678" tangent.y="0.008960665" tangent.z="0.3501044" />
+    <trigger type="FTimedTriggerTransfer" id="71" time="0.790861" duration="0" repeat="0" ec="2100" track="3" tier="0" refid="70" speed="35.6227" tangent.x="0.9437654" tangent.y="0.009203431" tangent.z="0.330487728" />
+    <trigger type="FTimedTriggerTransfer" id="92" time="0.722873" duration="0" repeat="0" ec="2180" track="3" tier="0" refid="78" speed="0" tangent.x="0.943504632" tangent.y="0.007077623" tangent.z="0.3312837" />
+    <trigger type="FTimedTriggerTransfer" id="51" time="0.488576" duration="0" repeat="0" ec="2100" track="3" tier="0" refid="37" speed="43.7535" tangent.x="0.9398563" tangent.y="0.00300717121" tangent.z="0.3415569" />
+    <trigger type="FTimedTriggerTransfer" id="42" time="0.705556" duration="0" repeat="0" ec="1100" track="3" tier="0" refid="35" speed="30.3578" tangent.x="-0.9349873" tangent.y="0.0102421874" tangent.z="0.354533076" />
+    <trigger type="FTimedTriggerTransfer" id="65" time="0.595782" duration="0" repeat="0" ec="2100" track="3" tier="0" refid="64" speed="38.1798" tangent.x="0.942329764" tangent.y="0.00450144" tangent.z="0.334655643" />
+    <trigger type="FTimedTriggerTransfer" id="43" time="0.705278" duration="0" repeat="0" ec="1160" track="3" tier="0" refid="45" speed="30.1408" tangent.x="-0.934983432" tangent.y="0.0102540664" tangent.z="0.3545431" />
+    <trigger type="FTimedTriggerTransfer" id="56" time="0.571624" duration="0" repeat="0" ec="1180" track="3" tier="0" refid="54" speed="0.181259" tangent.x="0.9846095" tangent.y="0.122044936" tangent.z="-0.125096589" />
+    <trigger type="FTimedTriggerTransfer" id="52" time="0.476354" duration="0" repeat="0" ec="1160" track="3" tier="0" refid="49" speed="42.3555" tangent.x="-0.9420022" tangent.y="0.00506530749" tangent.z="0.335568458" />
+    <trigger type="FTimedTriggerTransfer" id="93" time="0.791569" duration="0" repeat="0" ec="2180" track="3" tier="0" refid="76" speed="0" tangent.x="0.9437631" tangent.y="0.009278283" tangent.z="0.3304922" />
+    <trigger type="FTimedTriggerTransfer" id="38" time="0.637037" duration="0" repeat="0" ec="1100" track="3" tier="0" refid="33" speed="39.984" tangent.x="-0.9369725" tangent.y="0.007995163" tangent.z="0.3493115" />
+    <trigger type="FTimedTriggerTransfer" id="90" time="0.65886" duration="0" repeat="0" ec="2180" track="3" tier="0" refid="80" speed="0" tangent.x="0.943829954" tangent.y="0.0059367083" tangent.z="0.330378115" />
+    <trigger type="FTimedTriggerTransfer" id="88" time="0.596409" duration="0" repeat="0" ec="2180" track="3" tier="0" refid="82" speed="0" tangent.x="0.942363858" tangent.y="0.00452149427" tangent.z="0.334559143" />
+    <trigger type="FTimedTriggerTransfer" id="40" time="0.475926" duration="0" repeat="0" ec="1100" track="3" tier="0" refid="30" speed="42.2933" tangent.x="-0.9420244" tangent.y="0.005059305" tangent.z="0.335506" />
+    <trigger type="FTimedTriggerTransfer" id="91" time="0.722873" duration="0" repeat="0" ec="2160" track="3" tier="0" refid="77" speed="0" tangent.x="0.943504632" tangent.y="0.007077623" tangent.z="0.3312837" />
+    <trigger type="FTimedTriggerTransfer" id="41" time="0.675926" duration="0" repeat="0" ec="1100" track="3" tier="0" refid="34" speed="40.785" tangent.x="-0.9366828" tangent.y="0.008960652" tangent.z="0.3500644" />
+    <trigger type="FTimedTriggerTransfer" id="58" time="0.637423" duration="0" repeat="0" ec="1160" track="3" tier="0" refid="47" speed="40.2457" tangent.x="-0.936962366" tangent.y="0.007998148" tangent.z="0.349338681" />
+    <trigger type="FTimedTriggerTransfer" id="55" time="0.571624" duration="0" repeat="0" ec="1160" track="3" tier="0" refid="48" speed="30.669" tangent.x="-0.9389567" tangent.y="0.006778387" tangent.z="0.34396854" />
+    <trigger type="FTimedTriggerTransfer" id="67" time="0.659051" duration="0" repeat="0" ec="2100" track="3" tier="0" refid="66" speed="40.2363" tangent.x="0.9438523" tangent.y="0.005955505" tangent.z="0.33031404" />
+    <trigger type="FTimedTriggerTransfer" id="44" time="0.675805" duration="0" repeat="0" ec="1160" track="3" tier="0" refid="46" speed="40.6931" tangent.x="-0.936686039" tangent.y="0.008960643" tangent.z="0.350055665" />
+    <trigger type="FTimedTriggerTransfer" id="53" time="0.476354" duration="0" repeat="0" ec="1180" track="3" tier="0" refid="50" speed="42.3555" tangent.x="-0.9420022" tangent.y="0.00506530749" tangent.z="0.335568458" />
+    <trigger type="FTimedTriggerTransfer" id="69" time="0.72232" duration="0" repeat="0" ec="2100" track="3" tier="0" refid="68" speed="45.9359" tangent.x="0.943496943" tangent.y="0.007060913" tangent.z="0.331305951" />
+    <trigger type="FTimedTriggerTransfer" id="39" time="0.572222" duration="0" repeat="0" ec="1100" track="3" tier="0" refid="32" speed="30.8056" tangent.x="-0.9389297" tangent.y="0.006792044" tangent.z="0.344042063" />
+    <trigger type="FTimedTriggerTransfer" id="63" time="0.705963" duration="0" repeat="0" ec="1180" track="3" tier="0" refid="61" speed="30.6755" tangent.x="-0.934992552" tangent.y="0.0102252681" tangent.z="0.35452" />
+    <trigger type="FTimedTriggerTransfer" id="89" time="0.6533045" duration="0" repeat="0" ec="2160" track="3" tier="0" refid="79" speed="0" tangent.x="0.943310857" tangent.y="0.00550873531" tangent.z="0.331864864" />
+    <trigger type="FTimedTriggerTransfer" id="59" time="0.637423" duration="0" repeat="0" ec="1180" track="3" tier="0" refid="57" speed="40.2457" tangent.x="-0.936962366" tangent.y="0.007998148" tangent.z="0.349338681" />
+    <trigger type="FTimedTriggerTransfer" id="74" time="0.791569" duration="0" repeat="0" ec="2160" track="3" tier="0" refid="75" speed="0" tangent.x="0.9437631" tangent.y="0.009278283" tangent.z="0.3304922" />
+    <trigger type="FTimedTriggerTransfer" id="86" time="0.488681" duration="0" repeat="0" ec="2180" track="3" tier="0" refid="84" speed="0" tangent.x="0.9398687" tangent.y="0.00300467783" tangent.z="0.3415229" />
+    <trigger type="FTimedTriggerEffect" id="29" time="0.155556" duration="0.92" repeat="0" ec="2200" track="2" tier="0" event="ART_DEF_VEFFECT_BOAT_SINKING_LG_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="28" time="0.244444" duration="0.833333" repeat="0" ec="1200" track="2" tier="0" event="ART_DEF_VEFFECT_BOAT_SINKING_LG_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="12" time="0" duration="4" repeat="0" ec="1040" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="21" time="0" duration="0.666667" repeat="0" ec="1020" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="31" time="0" duration="1.33333" repeat="0" ec="1160" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="7" time="0" duration="0.666667" repeat="0" ec="1560" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="16" time="0" duration="3" repeat="0" ec="1285" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="15" time="0" duration="0.5" repeat="0" ec="1280" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="10" time="0" duration="0.833333" repeat="0" ec="1500" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="19" time="0" duration="1" repeat="0" ec="1290" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="22" time="0" duration="0.666667" repeat="0" ec="2020" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="36" time="0" duration="1.33333" repeat="0" ec="1180" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="13" time="0" duration="1.33333" repeat="0" ec="1100" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="8" time="0" duration="5" repeat="0" ec="1540" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="72" time="0" duration="1.33333" repeat="0" ec="2160" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="17" time="0" duration="5" repeat="0" ec="1620" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="3" time="0" duration="3.33333" repeat="0" ec="2000" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="Bone_Root" />
+    <trigger type="FTimedTriggerEffect" id="11" time="0" duration="4" repeat="0" ec="2040" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="20" time="0" duration="0.666667" repeat="0" ec="1640" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="6" time="0" duration="0.666667" repeat="0" ec="1580" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="1" time="0" duration="3.33333" repeat="0" ec="1000" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="Bone_Root" />
+    <trigger type="FTimedTriggerEffect" id="14" time="0" duration="1.33333" repeat="0" ec="2100" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="23" time="0" duration="1.33333" repeat="0" ec="1800" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="9" time="0" duration="3" repeat="0" ec="1520" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="73" time="0" duration="1.33333" repeat="0" ec="2180" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="18" time="0" duration="0.666667" repeat="0" ec="1600" track="2" tier="0" event="ART_DEF_VEFFECT_IDLE_WATER_WAKE_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="54" time="0.524332" duration="0.05" repeat="0" ec="1180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_05" />
+    <trigger type="FTimedTriggerEffect" id="68" time="0.657293" duration="0.07" repeat="0" ec="2100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_02" />
+    <trigger type="FTimedTriggerEffect" id="50" time="0.4366" duration="0.04" repeat="0" ec="1180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_03" />
+    <trigger type="FTimedTriggerEffect" id="64" time="0.527241" duration="0.075" repeat="0" ec="2100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_01" />
+    <trigger type="FTimedTriggerEffect" id="30" time="0.437037" duration="0.04" repeat="0" ec="1100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_03" />
+    <trigger type="FTimedTriggerEffect" id="60" time="0.638794" duration="0.04" repeat="0" ec="1180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_05" />
+    <trigger type="FTimedTriggerEffect" id="34" time="0.638889" duration="0.04" repeat="0" ec="1100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_05" />
+    <trigger type="FTimedTriggerEffect" id="82" time="0.527713" duration="0.075" repeat="0" ec="2180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_01" />
+    <trigger type="FTimedTriggerEffect" id="33" time="0.603704" duration="0.04" repeat="0" ec="1100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_01" />
+    <trigger type="FTimedTriggerEffect" id="84" time="0.435597" duration="0.055" repeat="0" ec="2180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_03" />
+    <trigger type="FTimedTriggerEffect" id="32" time="0.524074" duration="0.05" repeat="0" ec="1100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_04" />
+    <trigger type="FTimedTriggerEffect" id="78" time="0.656518" duration="0.07" repeat="0" ec="2180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_02" />
+    <trigger type="FTimedTriggerEffect" id="76" time="0.725215" duration="0.07" repeat="0" ec="2180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_04" />
+    <trigger type="FTimedTriggerEffect" id="37" time="0.435852" duration="0.055" repeat="0" ec="2100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_03" />
+    <trigger type="FTimedTriggerEffect" id="80" time="0.601093" duration="0.06" repeat="0" ec="2180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_05" />
+    <trigger type="FTimedTriggerEffect" id="57" time="0.603838" duration="0.04" repeat="0" ec="1180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_01" />
+    <trigger type="FTimedTriggerEffect" id="66" time="0.601054" duration="0.06" repeat="0" ec="2100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_05" />
+    <trigger type="FTimedTriggerEffect" id="70" time="0.725835" duration="0.07" repeat="0" ec="2100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_L_04" />
+    <trigger type="FTimedTriggerEffect" id="35" time="0.657407" duration="0.055" repeat="0" ec="1100" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_02" />
+    <trigger type="FTimedTriggerEffect" id="61" time="0.657299" duration="0.055" repeat="0" ec="1180" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_BOAT" bone="fx_PROJECTILE_R_02" />
+    <trigger type="FTimedTriggerEffect" id="83" time="0.435597" duration="0.055" repeat="0" ec="2160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_L_03" />
+    <trigger type="FTimedTriggerEffect" id="75" time="0.725215" duration="0.07" repeat="0" ec="2160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_L_04" />
+    <trigger type="FTimedTriggerEffect" id="48" time="0.524332" duration="0.05" repeat="0" ec="1160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_R_04" />
+    <trigger type="FTimedTriggerEffect" id="47" time="0.603838" duration="0.04" repeat="0" ec="1160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_R_01" />
+    <trigger type="FTimedTriggerEffect" id="46" time="0.639479" duration="0.04" repeat="0" ec="1160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_R_05" />
+    <trigger type="FTimedTriggerEffect" id="49" time="0.4366" duration="0.04" repeat="0" ec="1160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_R_03" />
+    <trigger type="FTimedTriggerEffect" id="81" time="0.527713" duration="0.075" repeat="0" ec="2160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_L_01" />
+    <trigger type="FTimedTriggerEffect" id="79" time="0.601093" duration="0.06" repeat="0" ec="2160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_L_05" />
+    <trigger type="FTimedTriggerEffect" id="77" time="0.656518" duration="0.07" repeat="0" ec="2160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_L_02" />
+    <trigger type="FTimedTriggerEffect" id="45" time="0.657985" duration="0.055" repeat="0" ec="1160" track="2" tier="0" event="ART_DEF_VEFFECT_PROJ_ARROW_FLAME_ARCHER" bone="fx_PROJECTILE_R_02" />
+    <trigger type="FTimedTriggerEffect" id="2" time="0" duration="1" repeat="0" ec="1400" track="2" tier="0" event="ART_DEF_VEFFECT_WAKE_TRAIL_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="27" time="0" duration="0" repeat="0" ec="2200" track="2" tier="0" event="ART_DEF_VEFFECT_WATER_DEATH_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="26" time="0.00740742" duration="0" repeat="0" ec="1200" track="2" tier="0" event="ART_DEF_VEFFECT_WATER_DEATH_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="24" time="0.698148131" duration="0" repeat="0" ec="2200" track="2" tier="0" event="ART_DEF_VEFFECT_WATER_DEATH_RIGHT" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="4" time="0" duration="0" repeat="0" ec="1200" track="2" tier="0" event="ART_DEF_VEFFECT_WOOD_SHIP_DEATH_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerEffect" id="5" time="0" duration="0" repeat="0" ec="2200" track="2" tier="0" event="ART_DEF_VEFFECT_WOOD_SHIP_DEATH_MD_01" bone="World_Center" />
+    <trigger type="FTimedTriggerSound" id="136" time="0.426319" duration="0" repeat="0" ec="1180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_ARROW_FIRE_T2" bone="" />
+    <trigger type="FTimedTriggerSound" id="137" time="0.426252" duration="0" repeat="0" ec="2180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_ARROW_FIRE_T2" bone="" />
+    <trigger type="FTimedTriggerSound" id="25" time="0.416666657" duration="0" repeat="0" ec="1100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_ARROW_FIRE_T2" bone="" />
+    <trigger type="FTimedTriggerSound" id="126" time="0.42037037" duration="0" repeat="0" ec="2100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_ARROW_FIRE_T2" bone="" />
+    <trigger type="FTimedTriggerSound" id="99" time="0.17436" duration="0" repeat="0" ec="1100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="116" time="0.353453" duration="0" repeat="0" ec="1180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="119" time="0.174803" duration="0" repeat="0" ec="1160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="100" time="0.308493" duration="0" repeat="0" ec="1100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="115" time="0.174551" duration="0" repeat="0" ec="1180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="120" time="0.308314" duration="0" repeat="0" ec="1160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="127" time="0.308493" duration="0" repeat="0" ec="2100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="128" time="0.17436" duration="0" repeat="0" ec="2100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="132" time="0.308314" duration="0" repeat="0" ec="2160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="133" time="0.174803" duration="0" repeat="0" ec="2160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="138" time="0.308314" duration="0" repeat="0" ec="2180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="139" time="0.174803" duration="0" repeat="0" ec="2180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_BOW_CREAK_SHORT" bone="" />
+    <trigger type="FTimedTriggerSound" id="125" time="0" duration="1" repeat="0" ec="1400" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_CARAVEL_RUN_LOOP" bone="" />
+    <trigger type="FTimedTriggerSound" id="152" time="0" duration="1" repeat="0" ec="1120" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_CARAVEL_RUN_LOOP" bone="" />
+    <trigger type="FTimedTriggerSound" id="222" time="0.0389327072" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_CARAVEL_SINK" bone="" />
+    <trigger type="FTimedTriggerSound" id="210" time="0.0989583" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_CARAVEL_SINK" bone="" />
+    <trigger type="FTimedTriggerSound" id="208" time="0.14453" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_CATAPULT_HIT" bone="" />
+    <trigger type="FTimedTriggerSound" id="220" time="0.165214" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_CATAPULT_HIT" bone="" />
+    <trigger type="FTimedTriggerSound" id="121" time="0.426252" duration="0" repeat="0" ec="1160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_FLAMING_ARROW_T2" bone="" />
+    <trigger type="FTimedTriggerSound" id="131" time="0.426252" duration="0" repeat="0" ec="2160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_FLAMING_ARROW_T2" bone="" />
+    <trigger type="FTimedTriggerSound" id="148" time="0.00654008" duration="0" repeat="0" ec="1500" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_FORTIFY" bone="" />
+    <trigger type="FTimedTriggerSound" id="142" time="0.005555555" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_IMPACT_$(WEAPON)" bone="" />
+    <trigger type="FTimedTriggerSound" id="102" time="0.005555555" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_IMPACT_$(WEAPON)" bone="" />
+    <trigger type="FTimedTriggerSound" id="221" time="0.182898" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_MAST_BREAK" bone="" />
+    <trigger type="FTimedTriggerSound" id="217" time="0.116129" duration="0" repeat="0" ec="1440" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OAR_CREAK" bone="" />
+    <trigger type="FTimedTriggerSound" id="149" time="0.0432497" duration="0" repeat="0" ec="1500" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OAR_CREAK" bone="" />
+    <trigger type="FTimedTriggerSound" id="123" time="0.0411313" duration="0" repeat="0" ec="1400" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OAR_CREAK" bone="" />
+    <trigger type="FTimedTriggerSound" id="228" time="0.0411313" duration="0" repeat="0" ec="1120" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OAR_CREAK" bone="" />
+    <trigger type="FTimedTriggerSound" id="112" time="0.345982" duration="0" repeat="0" ec="1400" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OARS_WATER" bone="" />
+    <trigger type="FTimedTriggerSound" id="226" time="0.345982" duration="0" repeat="0" ec="1120" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OARS_WATER" bone="" />
+    <trigger type="FTimedTriggerSound" id="218" time="0.266547" duration="0" repeat="0" ec="1440" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OARS_WATER" bone="" />
+    <trigger type="FTimedTriggerSound" id="212" time="0.434896" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OARS_WOOD" bone="" />
+    <trigger type="FTimedTriggerSound" id="225" time="0.778151" duration="0" repeat="0" ec="1120" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OARS_WOOD" bone="" />
+    <trigger type="FTimedTriggerSound" id="110" time="0.778151" duration="0" repeat="0" ec="1400" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OARS_WOOD" bone="" />
+    <trigger type="FTimedTriggerSound" id="209" time="0.122396" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OARS_WOOD" bone="" />
+    <trigger type="FTimedTriggerSound" id="216" time="0.00860215" duration="0" repeat="0" ec="1440" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="98" time="0.00626749" duration="0" repeat="0" ec="1100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="141" time="0.00555556" duration="0" repeat="0" ec="2180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="108" time="0.00185185182" duration="0" repeat="0" ec="1600" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="135" time="0.00555556" duration="0" repeat="0" ec="2160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="104" time="0.00185185182" duration="0" repeat="0" ec="1280" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="117" time="0.00555556" duration="0" repeat="0" ec="1160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="130" time="0.00626749" duration="0" repeat="0" ec="2100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="113" time="0.00326264" duration="0" repeat="0" ec="1180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="150" time="0.333453" duration="0" repeat="0" ec="1500" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="215" time="0.01875" duration="0" repeat="0" ec="1800" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_END" bone="" />
+    <trigger type="FTimedTriggerSound" id="124" time="0" duration="1" repeat="0" ec="1400" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_LOOP" bone="" />
+    <trigger type="FTimedTriggerSound" id="151" time="0" duration="1" repeat="0" ec="1120" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_OCEAN_LOOP" bone="" />
+    <trigger type="FTimedTriggerSound" id="101" time="0.366666675" duration="0" repeat="0" ec="1120" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_PADDLE_SPLASH" bone="" />
+    <trigger type="FTimedTriggerSound" id="109" time="0.2851852" duration="0" repeat="0" ec="1440" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_PADDLE_SPLASH" bone="" />
+    <trigger type="FTimedTriggerSound" id="111" time="0.366666675" duration="0" repeat="0" ec="1400" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_PADDLE_SPLASH" bone="" />
+    <trigger type="FTimedTriggerSound" id="129" time="0.0483165" duration="0" repeat="0" ec="2100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="107" time="0.0483165" duration="0" repeat="0" ec="1100" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="176" time="0.353003" duration="0" repeat="0" ec="1800" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="134" time="0.0453165" duration="0" repeat="0" ec="2160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="122" time="0.180926412" duration="0" repeat="0" ec="1400" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="140" time="0.0453165" duration="0" repeat="0" ec="2180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="114" time="0.0445895" duration="0" repeat="0" ec="1180" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="118" time="0.0453165" duration="0" repeat="0" ec="1160" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="227" time="0.180926412" duration="0" repeat="0" ec="1120" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="214" time="0.596624" duration="0" repeat="0" ec="1500" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SAIL_WIND" bone="" />
+    <trigger type="FTimedTriggerSound" id="105" time="0.029629631" duration="0" repeat="0" ec="1280" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SHIP_CREAK" bone="" />
+    <trigger type="FTimedTriggerSound" id="211" time="0.33941" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SHIP_CREAK" bone="" />
+    <trigger type="FTimedTriggerSound" id="175" time="0.164485" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SHIP_HIT" bone="" />
+    <trigger type="FTimedTriggerSound" id="174" time="0.229203" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SHIP_HIT" bone="" />
+    <trigger type="FTimedTriggerSound" id="106" time="0.029629631" duration="0" repeat="0" ec="1600" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SHIP_CREAK" bone="" />
+    <trigger type="FTimedTriggerSound" id="223" time="0.463043" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SHIP_LIST" bone="" />
+    <trigger type="FTimedTriggerSound" id="213" time="0.504766" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_SHIP_LIST" bone="" />
+    <trigger type="FTimedTriggerSound" id="103" time="0.562962949" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_UNDERWATER" bone="" />
+    <trigger type="FTimedTriggerSound" id="143" time="0.562962949" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_BARBARIAN_GALLEY_UNDERWATER" bone="" />
+  <trigger type="FTimedTriggerEffect" id="229" time="0" duration="1" repeat="0" ec="1400" track="2" tier="0" event="ART_DEF_VEFFECT_WAKE_TRAIL_SM_01" bone="YF_Paddle_02" /><trigger type="FTimedTriggerEffect" id="230" time="0" duration="1" repeat="0" ec="1400" track="2" tier="0" event="ART_DEF_VEFFECT_WAKE_TRAIL_SM_01" bone="YF_Paddle_03" /><trigger type="FTimedTriggerEffect" id="231" time="0" duration="1" repeat="0" ec="1120" track="2" tier="0" event="ART_DEF_VEFFECT_WAKE_TRAIL_SM_01" bone="YF_Paddle_02" /><trigger type="FTimedTriggerEffect" id="232" time="0" duration="1" repeat="0" ec="1120" track="2" tier="0" event="ART_DEF_VEFFECT_WAKE_TRAIL_SM_01" bone="YF_Paddle_03" /></triggers>
+</trigger_system>

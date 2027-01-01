@@ -268,7 +268,7 @@ FROM ArtDefine_UnitMemberCombatWeapons WHERE UnitMemberType = 'ART_DEF_UNIT_MEMB
 
 INSERT INTO ArtDefine_UnitMemberInfos 	
 		(Type, 											Scale,	ZOffset, Domain, Model, 							MaterialTypeTag, MaterialTypeSoundOverrideTag)
-SELECT	'ART_DEF_UNIT_MEMBER_SP_U_PWS',					Scale,	ZOffset, Domain, 'U_PWS_v2.fxsxml',				MaterialTypeTag, MaterialTypeSoundOverrideTag
+SELECT	'ART_DEF_UNIT_MEMBER_SP_U_PWS',					Scale,	ZOffset, Domain, 'YF_Teak12.fxsxml',				MaterialTypeTag, MaterialTypeSoundOverrideTag
 FROM ArtDefine_UnitMemberInfos WHERE Type = 'ART_DEF_UNIT_MEMBER_U_VENETIAN_GALLEASS';
 
 INSERT INTO ArtDefine_StrategicView 
@@ -299,7 +299,7 @@ FROM ArtDefine_UnitMemberCombatWeapons WHERE UnitMemberType = 'ART_DEF_UNIT_MEMB
 
 INSERT INTO ArtDefine_UnitMemberInfos 	
 		(Type, 											Scale,	ZOffset, Domain, Model, 							MaterialTypeTag, MaterialTypeSoundOverrideTag)
-SELECT	'ART_DEF_UNIT_MEMBER_SP_FEIHUCHUAN',			Scale,	ZOffset, Domain, 'PWS_Chinese_Small.fxsxml',		MaterialTypeTag, MaterialTypeSoundOverrideTag
+SELECT	'ART_DEF_UNIT_MEMBER_SP_FEIHUCHUAN',			Scale,	ZOffset, Domain, 'YF_FeihuTeak.fxsxml',		MaterialTypeTag, MaterialTypeSoundOverrideTag
 FROM ArtDefine_UnitMemberInfos WHERE Type = 'ART_DEF_UNIT_MEMBER_TRIREME';
 
 INSERT INTO ArtDefine_StrategicView 

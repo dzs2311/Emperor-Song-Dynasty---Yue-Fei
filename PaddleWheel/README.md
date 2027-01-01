@@ -23,6 +23,8 @@ oak.py 生成 YF_Oak.dds，atlas.py 将船体和水轮打包到 YF_PaddleTeak.dd
 
 构建时自动采样两艘船的动画。在本目录运行 preview.py（NumPy、Numba、Pillow）。镜头跟随船身，示意水面不包含游戏粒子。
 
+岳飞 v6 本体已内置碎浪版，新开局无需额外启用 Release。依赖独立模组的旧存档请保留它。本体 Art/Units/Models/PWS 下保留全部原资源。回退时将 SQL/NanSong_ArtDefines.sql 中的 YF_Teak12.fxsxml 和 YF_FeihuTeak.fxsxml 分别改回 U_PWS_v2.fxsxml 和 PWS_Chinese_Small.fxsxml，并停用独立替换模组。
+
 飞虎战船的 build.ps1 构建会采样移动动画。运行 py preview.py --feihu 生成局部预览。verify_feihu.py 检查两侧轮组、护架间隙和轮轴高度。需在游戏中复查水线、连续移动、停船和原版攻击动画。
 
 ## 轮下碎浪
