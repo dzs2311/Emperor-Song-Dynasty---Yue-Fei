@@ -6,13 +6,15 @@ from PIL import Image
 v=np.loadtxt('work/vertices.txt')
 faces=np.loadtxt('work/faces.txt',dtype=np.int32)
 uv=np.loadtxt('work/normals.txt')[:,3:].copy()
+
+
 motion=np.loadtxt('work/motion.txt').reshape(-1,2,4,4)
 rig=[np.fromstring(l,sep=' ') for l in open('work/rig.txt')][:6]
 ids=np.zeros(len(v),np.int32)
 for i,r in enumerate(rig):ids[r[3:].astype(int)]=i+1
 faces=faces[v[faces,0].max(1)>10]
-wood=np.fromfile('Release/YF_Oak.dds',dtype=np.uint8,offset=128,count=512*512*4).reshape(512,512,4)[:,:,[2,1,0,3]].copy()
-ship=np.array(Image.open(next(Path('../Emperor Song Dynasty - Yue Fei/Art/Units/Models/PWS').glob('*diff*.dds'))).convert('RGBA'))
+ship=np.array(Image.open('Release/YF_PaddleTeak.dds').convert('RGBA'))
+wood=ship
 @njit
 def draw(q,faces,uv,ids,ship,wood,lights,z):
  h,w=600,1800
@@ -42,7 +44,7 @@ def draw(q,faces,uv,ids,ship,wood,lights,z):
     k=d*r+bd*t+cd*s
     if k<=depth[j,i] or z[a]*r+z[b]*t+z[c]*s<0:continue
     depth[j,i]=k
-    u=int(size*(uv[a,0]*r+uv[b,0]*t+uv[c,0]*s))%size
+    u=int(size*(uv[a,0]*r+uv[b,0]*t+uv[c,0]*s)*2)%(2*size)
     l=int(size*(uv[a,1]*r+uv[b,1]*t+uv[c,1]*s))%size
     alpha=atlas[l,u,3]/255.
     for m in range(3):

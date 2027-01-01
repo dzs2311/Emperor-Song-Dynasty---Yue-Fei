@@ -11,7 +11,7 @@ panels=read('panels')
 idx=set(cover)
 assert len(idx)==288
 for i,p in zip(cover,panels):
- assert dist(v[i]+n[i],p)<.0001
+ assert dist(v[i]+n[i],p[:6]+(p[6]*.5,p[7]))<.0001
 for k in range(0,288,24):
  ids=set(cover[k:k+24])
  edges=Counter()
@@ -43,7 +43,7 @@ used={j for t in faces for j in t}
 assert not skip.intersection(used)
 paint=read('paint')
 for i,u,w,phase,scale in paint:
- assert int(i) in used and dist(n[int(i)][3:],(u,w))<1e-5
+ assert int(i) in used and dist(n[int(i)][3:],(.5+.25*u,.5*w))<1e-5
 assert len([i for i,u,w,_,_ in paint if u<.25 and w>.75])==12*2*112
 print(len(paint),'painted vertices verified')
 # Verify all 12 blade directions on each side from the saved mesh and its blade UV band.

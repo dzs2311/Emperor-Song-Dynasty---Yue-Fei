@@ -21,6 +21,8 @@ if($LASTEXITCODE){throw 'parts'}
 if($LASTEXITCODE){throw 'export'}
 .\Wheel.exe (Resolve-Path ..\output\YF_Wheel.gr2).Path check
 if($LASTEXITCODE){throw 'sample'}
+.\Wheel.exe "$m\PWS_Chinese_Small.gr2" tiger
+if($LASTEXITCODE){throw "tiger"}
 py ..\verify_panels.py
 if($LASTEXITCODE){throw "panels"}
 Set-Location ..
@@ -28,5 +30,10 @@ py package.py "$m"
 if($LASTEXITCODE){throw 'package'}
 py oak.py
 if($LASTEXITCODE){throw 'oak'}
+New-Item -ItemType Directory -Force work\bc | Out-Null
+& 'D:\CIV5modtools\CivNexus6_Release-1.3.3\CivNexus6_Release-1.3.3\CivNexus6\texconv.exe' -y -f BC3_UNORM -o work\bc work\YF_Oak.dds
+if($LASTEXITCODE){throw 'BC3'}
+py atlas.py
+if($LASTEXITCODE){throw 'atlas'}
 py guard_deploy.py
 if($LASTEXITCODE){throw 'release'}
