@@ -13,6 +13,9 @@ uv=np.loadtxt(work+'normals.txt')[:,3:].copy()
 
 motion=np.loadtxt(work+'motion.txt').reshape(-1,2,4,4)
 rig=[np.fromstring(l,sep=' ') for l in open(work+'rig.txt')][:2 if tiger else 6]
+foam=np.loadtxt(work+'foam.txt')
+bands=foam[:,8].astype(int)-len(rig)-2
+spray=np.loadtxt(work+'spray_Run.txt').reshape(40,8,3)
 ids=np.zeros(len(v),np.int32)
 for i,r in enumerate(rig):ids[r[3:].astype(int)]=i+1
 faces=faces[v[faces,0].max(1)>10]
@@ -66,19 +69,20 @@ def render(f,scale):
   p=p@root[:3,:3]+root[3,:3]
  else:
   p[:,2]+=motion[0,0,3,2]
+ p[-len(foam):]=v[-len(foam):]+spray[f//4,bands]+[0,0,18]
  a,b,c=p[faces].transpose(1,0,2)
  n=np.cross(b-a,c-a)
  light=(n@np.array([.41,-.42,.8]))/(np.linalg.norm(n,axis=1)+1e-8)
  x,y,z=p.T
  y=y+32.85 if tiger else y-4
- q=np.stack([900+scale*(y+.13*(x-47)),320+scale*(.76*(x-47-.13*y)-.65*(z-9)),x-.13*y+1.17*z],1)
+ q=np.stack([900+scale*(y+.13*(x-47)),258+scale*(.76*(x-47-.13*y)-.65*(z-9)),x-.13*y+1.17*z],1)
  im=draw(q,faces,uv,ids,ship,wood,.75+.43*np.maximum(0,light),z)
  return Image.fromarray(im).resize((900,300),Image.LANCZOS)
 render(0,14 if tiger else 10).save('FeihuSide.png' if tiger else 'OakSide.png')
 frames=[]
 for f in range(0,160,4):
- im=render(f,14 if tiger else 21)
- if not f:im.save('work/detail.png')
+ im=render(f,14 if tiger else 13)
+ if f==8:im.save(work+'foam.png')
  if not f:palette=im.quantize(colors=192,dither=Image.NONE)
  frames.append(im.quantize(palette=palette,dither=Image.NONE))
-frames[0].save('FeihuMotion.gif' if tiger else 'RedMotion.gif',save_all=True,append_images=frames[1:],duration=([20,30]*20 if tiger else [30,30,40]*13+[30]),loop=0)
+frames[0].save('FeihuFoam.gif' if tiger else 'WheelFoam.gif',save_all=True,append_images=frames[1:],duration=([20,30]*20 if tiger else [30,30,40]*13+[30]),loop=0)

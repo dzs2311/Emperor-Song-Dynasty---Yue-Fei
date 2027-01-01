@@ -5,7 +5,7 @@ out=Path('Release')
 out.mkdir(exist_ok=True)
 mf=next(src.glob('*.modinfo'))
 mod=ET.parse(mf)
-mod.find('Properties/Name').text='岳飞 · 车船与飞虎战船（朱红双轮圈）'
+mod.find('Properties/Name').text='岳飞 · 车船与飞虎战船（轮下碎浪）'
 mod.find('Properties/Description').text='车船与飞虎战船的明轮动画和尾流，需新宋王朝 - 岳飞。'
 sql="""CREATE TRIGGER IF NOT EXISTS YF_Guard_OnInsert AFTER INSERT ON ArtDefine_UnitMemberInfos
 WHEN NEW.Type='ART_DEF_UNIT_MEMBER_SP_U_PWS'
@@ -52,6 +52,7 @@ for name,path,texture in [('YF_Teak12',out/'YF_Teak12.fxsxml','YF_PaddleTeak.dds
    if key:node.set('file',name+'_'+key+'.gr2')
   fx.find('TimedTrigger').set('file',name+'.ftsxml')
   for j in range(4):ET.SubElement(fx.find('BoneUsage'),'Bone',name='YF_Paddle_%02d'%j)
+ for band in range(8):ET.SubElement(fx.find('BoneUsage'),'Bone',name='YF_Foam_'+str(band))
  fx.find('Mesh').set('file',name+'.gr2')
  fx.getroot().insert(1,ET.Element('Texture',file=texture))
  fx.getroot()[1].tail='\n\t'

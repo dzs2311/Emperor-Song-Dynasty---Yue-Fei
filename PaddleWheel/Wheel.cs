@@ -9,17 +9,19 @@ var mesh=new GrannyMeshWrapper(file.Meshes.First());var info=mesh.getMeshInfo();
 bool tiger=Path.GetFileName(args[0]).IndexOf("Small",StringComparison.OrdinalIgnoreCase)>=0 ||
  Path.GetFileName(args[0]).Contains("Feihu");
 int axes=tiger?2:6;
+const int bands=8;
+int movers=axes+bands;
 string output=tiger?"YF_FeihuTeak":"../output/YF_Wheel";
 int sourceCount=tiger?6766:47053;
 int coverCount=tiger?0:288;
 string[] clips=tiger?new[]{"Run","Stop"}:new[]{"Run","Charge","Stop"};
-if(info.vertices.Count!=(args.Length>1 && args[1]=="check"?sourceCount-File.ReadAllLines("skip.txt").Length+File.ReadAllLines("frame.txt").Length:sourceCount) || info.bytesPerVertex!=40 || sk.Bones[1].Name!="Bone_Root")throw new Exception("unexpected hull");
+if(info.vertices.Count!=(args.Length>1 && args[1]=="check"?sourceCount-File.ReadAllLines("skip.txt").Length+File.ReadAllLines("frame.txt").Length+File.ReadAllLines("foam.txt").Length:sourceCount) || info.bytesPerVertex!=40 || sk.Bones[1].Name!="Bone_Root")throw new Exception("unexpected hull");
 if(args.Length==1){
  File.WriteAllLines("pts",info.vertices.Select(v=>string.Join(" ",v.position)));
  File.WriteAllLines("tri",info.triangles.Select(t=>string.Join(" ",t)));return;
 }
 if(args[1]=="check"){
- if(info.boneBindings.Count!=axes+2||info.vertices.Count(v=>v.boneIndices[0]>=2)!=File.ReadAllLines("rig.txt").Take(axes).Sum(l=>l.Split(' ').Length-3))throw new Exception("weights");
+ if(info.boneBindings.Count!=movers+2||info.vertices.Count(v=>v.boneIndices[0]>=2&&v.boneIndices[0]<axes+2)!=File.ReadAllLines("rig.txt").Take(axes).Sum(l=>l.Split(' ').Length-3))throw new Exception("weights");
  File.WriteAllLines("normals.txt",info.vertices.Select(v=>string.Join(" ",v.normal.Concat(v.uv))));
  if(mesh.getNumMaterialBindings()!=1 || mesh.getGroup0TriCount()*3!=mesh.getNumIndices16()+mesh.getNumIndices())throw new Exception("topology");
  Bind(file.Meshes.First().MaterialBindings[0],"YF_PaddleTeak.dds",false);
@@ -28,10 +30,16 @@ if(args[1]=="check"){
  var lines=File.ReadAllLines("rig.txt");
  foreach(var key in clips){
  var anim=ctx.LoadGrannyFile(Path.GetFullPath(output+"_"+key+".gr2")).Animations[0];
- if(tiger && key=="Run"){
+ if(key=="Run"){
   using(var stream=new StreamWriter("motion.txt")){
    for(int j=0;j<40;j++)foreach(string bone in new[]{"Bone_Root","YF_Paddle_00"})
     stream.WriteLine(string.Join(" ",anim.SampleBone(model,bone,anim.Duration*j/40f)));
+  }
+ }
+ using(var stream=new StreamWriter("spray_"+key+".txt")){
+  for(int j=0;j<40;j++)for(int i=0;i<bands;i++){
+   var sample=anim.SampleBone(model,"YF_Foam_"+i,anim.Duration*j/40f);
+   stream.WriteLine(string.Join(" ",sample.Skip(12).Take(3)));
   }
  }
  double error=0;
@@ -54,8 +62,8 @@ if(args[1]=="check"){
 var rig=File.ReadAllLines("rig.txt").Select(l=>l.Split(' ').Select(float.Parse).ToArray()).ToArray();
 var w=new GrannySkeletonWrapper(sk);int nb=w.getNumBones();
 if(rig.Length!=axes+2 || mesh.getNumBoneBindings()!=2)throw new Exception("binding count");
-byte* bones=expand(w.getBonesPtr(),nb,axes+2,152);w.setNumBones(nb+axes+2);
-byte* bindings=expand(mesh.getBoneBindingsPtr(),2,axes,36);mesh.setNumBoneBindings(axes+2);
+byte* bones=expand(w.getBonesPtr(),nb,movers+2,152);w.setNumBones(nb+movers+2);
+byte* bindings=expand(mesh.getBoneBindingsPtr(),2,movers,36);mesh.setNumBoneBindings(movers+2);
 byte* raw=*(byte**)mesh.getVerticesPtr();
 for(int i=0;i<axes+2;i++){
  byte* b=bones+152*(nb+i);*(int*)b=name(i);*(int*)(b+4)=1;*(int*)(b+8)=1;
@@ -72,8 +80,18 @@ for(int i=0;i<axes+2;i++){
  for(int j=1;j<=6;j++)((float*)bind)[j]=(j<=3?-1:1)*(j%3==1?(tiger?60:58):(tiger?18:12));
 
 }
+// Follow World instead of Bone_Root so the waterline does not roll with the hull.
+for(int i=0;i<bands;i++){
+ byte* b=bones+152*(nb+axes+2+i);
+ *(int*)b=label("YF_Foam_"+i);*(int*)(b+4)=0;*(int*)(b+8)=1;
+ float* p=(float*)(b+12);
+ p[2]=-18;p[6]=p[7]=p[11]=p[15]=p[16]=p[21]=p[26]=p[31]=p[32]=1;
+ p[30]=18;
+ int* bind=(int*)(bindings+36*(axes+2+i));*bind=*(int*)b;
+ for(int k=1;k<=6;k++)((float*)bind)[k]=(k<=3?-1:1)*100;
+}
 // Reclaim original wheel slots, then append the remaining quads.
-var frame=File.ReadAllLines("frame.txt");
+var frame=File.ReadLines("frame.txt").Concat(File.ReadLines("foam.txt")).ToArray();
 if(frame.Length%4!=0 || mesh.getGroup0TriCount()!=info.triangles.Count)throw new Exception("topology");
 int nv=info.vertices.Count,ni=info.triangles.Count*3,extra=frame.Length/4*6;
 var pool=File.ReadAllLines("skip.txt").Select(int.Parse).ToArray();
@@ -126,7 +144,7 @@ foreach(var path in args.Skip(1)){
  var af=ctx.LoadGrannyFile(Path.GetFullPath(path));var fw=new GrannyFileWrapper(af);
  int* an=(int*)**(int**)fw.getAnimationsPtr();int* tg=(int*)*(int*)an[5];
  float duration=af.Animations[0].Duration;
- int ct=tg[3];int* tr=(int*)expand((IntPtr)(tg+4),ct,axes,32);tg[3]+=axes;
+ int ct=tg[3];int* tr=(int*)expand((IntPtr)(tg+4),ct,movers,32);tg[3]+=movers;
  int identity=0;
  for(int i=0;i<ct;i++)if(*(byte*)tr[i*8+7]==2)identity=tr[i*8+6];
  if(identity==0)throw new Exception("missing identity");
@@ -136,6 +154,13 @@ foreach(var path in args.Skip(1)){
   float* p=(float*)(bones+152*(nb+i)+12);
   t[2]=t[4]=schema;t[5]=curve(2,3,duration,p,clips[clip]=="Stop"?2:clip);t[3]=curve(49,4,duration,p,clips[clip]=="Stop"?2:clip);
   t[6]=identity;t[7]=(int)zero(4);*(int*)t[7]=2+(9<<16);
+ }
+ for(int i=0;i<bands;i++){
+  int* t=tr+8*(ct+axes+i);*t=label("YF_Foam_"+i);
+  t[2]=t[6]=identity;
+  t[3]=(int)zero(4);*(int*)t[3]=2+(4<<16);
+  t[7]=(int)zero(4);*(int*)t[7]=2+(9<<16);
+  t[4]=schema;t[5]=spray(duration,i,clips[clip],tiger);
  }
  af.Filename=Path.GetFullPath(output+"_"+clips[clip]+".gr2");af.Source="Tool";af.Save();
  Console.WriteLine(af.Filename+" "+duration);clip++;
@@ -163,6 +188,23 @@ static int curveSchema(int identity){
  s[0]=1;s[1]=label("CurveDataHeader_DaK32fC32f");s[2]=((int*)identity)[2];
  s[8]=15;s[9]=label("Padding");s[16]=s[24]=3;s[17]=label("Knots");s[25]=label("Controls");s[18]=s[26]=(int)real;
  return (int)s;
+}
+// Staggered arcs rise just above the surface. Reset each arc below water.
+static int spray(float duration,int band,string clip,bool tiger){
+ const int n=97;
+ float* origin=(float*)zero(12);
+ int ptr=curve(n,3,duration,origin,0);
+ float* values=(float*)((int*)ptr)[4];
+ for(int j=0;j<n;j++){
+  double u=j/(double)(n-1);
+  double t=(u*(clip=="Stop"?1:3)+(band%4)*.25+(band>=4?.125:0))%1;
+  double speed=clip=="Charge"?1.25:1;
+  double fade=clip=="Stop"?Math.Pow(u,2)*18:0;
+  values[3*j]=(float)((band>=4?1:-1)*(t-.5)*2.4);
+  values[3*j+1]=(float)((t-.5)*(tiger?14:10));
+  values[3*j+2]=(float)(speed*(1.36-13*(t-.5)*(t-.5))-fade);
+ }
+ return ptr;
 }
 static int curve(int n,int dim,float duration,float* p,int clip){
  int* d=(int*)zero(20);d[0]=257;d[1]=n;d[3]=n*dim;

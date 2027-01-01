@@ -8,7 +8,7 @@ n=read('normals')
 rig=read('rig')[:2]
 pool=[i for i, in read('skip',int)]
 slots=pool+list(range(6766,len(v)))
-rows=read('frame')
+rows=read('frame')+read('foam')
 assert len(slots)==len(rows)
 faces=read('faces',int)
 assert set(slots)<=set(i for face in faces for i in face)

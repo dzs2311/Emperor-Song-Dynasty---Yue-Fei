@@ -17,6 +17,8 @@ if($LASTEXITCODE){throw 'compiler'}
 if($LASTEXITCODE){throw 'mesh'}
 py ..\parts.py
 if($LASTEXITCODE){throw 'parts'}
+py ..\foam.py
+if($LASTEXITCODE){throw 'foam'}
 .\Wheel.exe "$m\U_PWS_v2.gr2" u_venetian_galleass_run.gr2 u_venetian_galleass_charge_run.gr2 u_venetian_galleass_stop_run.gr2
 if($LASTEXITCODE){throw 'export'}
 .\Wheel.exe (Resolve-Path ..\output\YF_Wheel.gr2).Path check
@@ -32,6 +34,8 @@ Set-Location work\feihu
 if($LASTEXITCODE){throw 'feihu mesh'}
 py ..\..\feihu.py
 if($LASTEXITCODE){throw 'feihu parts'}
+py ..\..\foam.py
+if($LASTEXITCODE){throw 'foam'}
 ..\Wheel.exe "$m\PWS_Chinese_Small.gr2" barbarian_galley_run.gr2 barbarian_galley_stop_run.gr2
 if($LASTEXITCODE){throw 'feihu export'}
 ..\Wheel.exe (Resolve-Path YF_FeihuTeak.gr2).Path check
@@ -39,6 +43,8 @@ if($LASTEXITCODE){throw 'feihu sample'}
 py ..\..\verify_feihu.py
 if($LASTEXITCODE){throw "feihu geometry"}
 Set-Location ..\..
+py verify_foam.py
+if($LASTEXITCODE){throw "foam tracks"}
 py package.py "$m"
 if($LASTEXITCODE){throw 'package'}
 py oak.py

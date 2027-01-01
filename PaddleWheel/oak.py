@@ -27,7 +27,9 @@ for y in range(512):
   fiber=field(u*5,t*49,tile+26)
   grain+=14*fiber+11*patch+5*field(u*12,t*83,tile+30)
   wear=0
-  if tile<12:
+  if tile==13:
+   rgb=[c+22*patch+10*fiber for c in (158,197,202)]
+  elif tile<12:
    wet=smooth((u-.64+.06*patch+.024*fiber)/.24)
    bleach=.17+.32*smooth(patch+.43)
    edge=min(abs(v-.1),abs(v-.9),abs(u-.9))

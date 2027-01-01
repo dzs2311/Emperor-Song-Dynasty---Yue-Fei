@@ -15,12 +15,16 @@ Release 是朱红双轮圈长桨版独立附加模组。将整个 Release 文件
 
 ## 本机重建
 
-PowerShell 7 执行 ./build.ps1 生成 Release。依赖本机 Firaxis x86 工具、NexusBuddy、游戏 Expansion2Models.fpk 和 fpk.py。路径在脚本顶部。work 是忽略的中间目录。Wheel.cs 使用当前版 Granny 的 32 位结构和车船专属顶点布局，不能直接套用飞虎战船。
+PowerShell 7 执行 ./build.ps1 生成 Release。依赖本机 Firaxis x86 工具、NexusBuddy、游戏 Expansion2Models.fpk 和 fpk.py。路径在脚本顶部。work 是忽略的中间目录。Wheel.cs 使用当前版 Granny 的 32 位结构及两船各自的顶点布局。
 
 ## 深浅木纹十二叶
 
 oak.py 生成 YF_Oak.dds，atlas.py 将船体和水轮打包到 YF_PaddleTeak.dds 的左右两侧，共用同一个材质组。飞虎战船也引用 YF_PaddleTeak.dds，消除与 Unit Expansion 的同名贴图冲突。桨叶按 30° 深浅交错，相邻轮组初始角相差 10°。verify_panels.py 回读模型检查轮组用料、纹理区、面朝向和旋转间隙。游戏内需观察材质组渲染、远景亮度和水面遮挡。
 
-预览需在 work 中按 Wheel.cs 的编译方式编译 Sample.cs，复制相同的 exe.config，并用 Sample.exe 加载 Release/YF_Teak12.gr2 的绝对路径。回到本目录运行 preview.py（NumPy、Numba、Pillow）。镜头跟随船身，示意水面不包含游戏粒子。
+构建时自动采样两艘船的动画。在本目录运行 preview.py（NumPy、Numba、Pillow）。镜头跟随船身，示意水面不包含游戏粒子。
 
 飞虎战船的 build.ps1 构建会采样移动动画。运行 py preview.py --feihu 生成局部预览。verify_feihu.py 检查两侧轮组、护架间隙和轮轴高度。需在游戏中复查水线、连续移动、停船和原版攻击动画。
+
+## 轮下碎浪
+
+foam.py 在每舷生成四组相位错开的泡沫薄片，使用独立于船体起伏的世界根骨骼。薄片沿相对船尾方向移动，在水面以下复位。待机姿态埋在水线以下，停船动画将其收回。渲染依赖游戏水面的深度遮挡，实际海面高度、透明度和动作混合需在游戏内验证。verify_foam.py 以模型 Z=0 为水线采样检查，原有尾流触发器不变。

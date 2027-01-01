@@ -32,7 +32,7 @@ for k in range(0,288,24):
  assert len(edges)==36 and all(edges[b,a]==count==1 for (a,b),count in edges.items())
 rig=read('rig')[:6]
 slots=[i for i, in read('skip',int)]+list(range(47053,len(v)))
-rows=read('frame')
+rows=read('frame')+read('foam')
 assert len(slots)==len(rows)
 used={i for face in faces for i in face}
 assert max(used)<65536 and set(slots)<=used

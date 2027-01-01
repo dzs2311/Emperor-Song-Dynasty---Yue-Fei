@@ -69,5 +69,5 @@
 		<Bone name="fx_PROJECTILE_R_01" />
 		<Bone name="fx_PROJECTILE_L_02" />
 		<Bone name="fx_PROJECTILE_L_05" />
-	<Bone name="YF_Paddle_00" /><Bone name="YF_Paddle_01" /><Bone name="YF_Paddle_02" /><Bone name="YF_Paddle_03" /></BoneUsage>
+	<Bone name="YF_Paddle_00" /><Bone name="YF_Paddle_01" /><Bone name="YF_Paddle_02" /><Bone name="YF_Paddle_03" /><Bone name="YF_Foam_0" /><Bone name="YF_Foam_1" /><Bone name="YF_Foam_2" /><Bone name="YF_Foam_3" /><Bone name="YF_Foam_4" /><Bone name="YF_Foam_5" /><Bone name="YF_Foam_6" /><Bone name="YF_Foam_7" /></BoneUsage>
 </Asset>
