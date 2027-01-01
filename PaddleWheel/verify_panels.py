@@ -51,7 +51,11 @@ for k,(_,y,z,*ids) in enumerate(rig):
   points=[int(i) for i in ids if sign*v[int(i)][0]>0]
   tiles=Counter(int((n[i][3]-.5)*16)+4*int(n[i][4]*8) for i in points)
   assert all(tiles[t]==24 for t in range(12))
-  assert tiles[12]==2*32*16 and tiles[13]==6*24
+  assert tiles[12]==2*32*16 and tiles[13]==0
+  for t in range(12):
+   radii=[hypot(v[i][1]-y,v[i][2]-z) for i in points
+          if int((n[i][3]-.5)*16)+4*int(n[i][4]*8)==t]
+   assert 2.4<min(radii)<2.62 and 11<max(radii)<11.12
   assert tiles[14] and tiles[15]
   for i in points:
    a,b,c=v[i]
@@ -59,4 +63,4 @@ for k,(_,y,z,*ids) in enumerate(rig):
    assert r<11.12
    if r>1.1:assert 43.55<abs(a)<50.17
    assert min(abs(t-y) for j,t,*rest in rig if t!=y)/2-.925>r
-print('12 closed guards, 24 rims, 72 spokes, 144 blades; winding, UVs and swept clearance OK')
+print('12 closed guards, 24 rims, 144 long radial paddles; winding, UVs and swept clearance OK')

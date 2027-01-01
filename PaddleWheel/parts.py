@@ -129,10 +129,9 @@ with open('rig.txt','w') as f:
   for side in (-1,1):
    for x in (44.65,48.35):
     hoop(side*x,.78,8.25,9.68,12,32)
-   for j in range(6):
-    bar(side*47.95,5.28,phase+j*pi/3,1.32,6.48,1.42,13)
+   # Full radial boards seat inside the hub and bridge both rims.
    for j in range(12):
-    bar(side*46.5,10.29,phase+j*pi/6,4.85,1.48,2.52,j)
+    bar(side*46.5,6.74,phase+j*pi/6,3.42,8.6,.58,j)
    hoop(side*46.5,5.36,.82,2.62,14,16)
    hoop(side*49.23,.3,.84,2.28,14,16)
    hoop(side*42.1,22.6,.08,.94,14,12)
