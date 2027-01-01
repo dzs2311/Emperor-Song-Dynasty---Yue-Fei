@@ -1,0 +1,30 @@
+$ErrorActionPreference='Stop'
+Set-Location $PSScriptRoot
+New-Item -ItemType Directory work,output -Force | Out-Null
+$b='D:\Civ5Projects\Units\UnitExpansion\_preview\BaoChuanNative'
+$m=(Resolve-Path '..\Emperor Song Dynasty - Yue Fei\Art\Units\Models\PWS').Path
+$g="F:\SteamLibrary\steamapps\common\Sid Meier's Civilization V"
+$env:TEMP=(Resolve-Path work).Path
+$env:TMP=$env:TEMP
+$env:Path="C:\ProgramData\Anaconda3\Library\bin;$env:Path"
+Copy-Item "$b\*.dll","$b\NexusBuddy2.exe","$b\*.gsd" work -Force
+Copy-Item "$b\Ship.exe.config" work\Wheel.exe.config -Force
+& C:\ProgramData\Anaconda3\python.exe ..\..\..\CivV2k4kMod\tools\fpk.py "$g\Resource\Common\Expansion2Models.fpk" --match 'venetian_galleass.*(run.gr2|ftsxml)' --extract work
+if($LASTEXITCODE){throw 'FPK'}
+Set-Location work; & "$env:windir\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /unsafe /platform:x86 /r:NexusBuddy2.exe /r:Firaxis.Framework.dll /r:Firaxis.Framework.Granny.dll /r:Firaxis.Framework.FirePlace.dll ..\Wheel.cs
+if($LASTEXITCODE){throw 'compiler'}
+.\Wheel.exe "$m\U_PWS_v2.gr2"
+if($LASTEXITCODE){throw 'mesh'}
+py ..\parts.py
+if($LASTEXITCODE){throw 'parts'}
+.\Wheel.exe "$m\U_PWS_v2.gr2" u_venetian_galleass_run.gr2 u_venetian_galleass_charge_run.gr2 u_venetian_galleass_stop_run.gr2
+if($LASTEXITCODE){throw 'export'}
+.\Wheel.exe (Resolve-Path ..\output\YF_Wheel.gr2).Path check
+if($LASTEXITCODE){throw 'sample'}
+py ..\verify_panels.py
+if($LASTEXITCODE){throw "panels"}
+Set-Location ..
+py package.py "$m"
+if($LASTEXITCODE){throw 'package'}
+py guard_deploy.py
+if($LASTEXITCODE){throw 'release'}
