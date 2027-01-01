@@ -5,7 +5,7 @@ out=Path('Release')
 out.mkdir(exist_ok=True)
 mf=next(src.glob('*.modinfo'))
 mod=ET.parse(mf)
-mod.find('Properties/Name').text='岳飞 · 车船水轮测试（双船暖木版）'
+mod.find('Properties/Name').text='岳飞 · 车船水轮测试（原色船体版）'
 sql="""CREATE TRIGGER IF NOT EXISTS YF_Guard_OnInsert AFTER INSERT ON ArtDefine_UnitMemberInfos
 WHEN NEW.Type='ART_DEF_UNIT_MEMBER_SP_U_PWS'
 BEGIN
