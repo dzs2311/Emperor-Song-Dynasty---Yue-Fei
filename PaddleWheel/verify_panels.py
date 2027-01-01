@@ -31,31 +31,32 @@ for k in range(0,288,24):
    assert sum((a[t]-sum(p[t] for p in pts)/8)*n[j][t] for t in range(3))>0
  assert len(edges)==36 and all(edges[b,a]==count==1 for (a,b),count in edges.items())
 rig=read('rig')[:6]
-for _,y,z,*ids in rig:
- wheel=[v[int(i)] for i in ids]
- assert max(abs(x) for x,_,_ in wheel)<53.5
- assert max(hypot(b-y,c-z) for a,b,c in wheel)<10
- assert all(44.0<abs(a)<49.1 for a,b,c in wheel if hypot(b-y,c-z)>2)
-print('12 closed panels, 144 outward triangles, 288 normals and UVs, axle clearance OK')
-
-skip={i for i, in read('skip',int)}
-used={j for t in faces for j in t}
-assert not skip.intersection(used)
-paint=read('paint')
-for i,u,w,phase,scale in paint:
- assert int(i) in used and dist(n[int(i)][3:],(.5+.25*u,.5*w))<1e-5
-assert len([i for i,u,w,_,_ in paint if u<.25 and w>.75])==12*2*112
-print(len(paint),'painted vertices verified')
-# Verify all 12 blade directions on each side from the saved mesh and its blade UV band.
-from math import atan2, pi
-blades={int(i):int(u*4)+4*int(w*4) for i,u,w,_,_ in paint if w<.75}
+slots=[i for i, in read('skip',int)]+list(range(47053,len(v)))
+rows=read('frame')
+assert len(slots)==len(rows)
+used={i for face in faces for i in face}
+assert max(used)<65536 and set(slots)<=used
+for i,row in zip(slots,rows):
+ uv=row[6:8]
+ mapped=(.5+uv[0]*.25,.5*uv[1]) if len(row)==9 else (.5*uv[0],uv[1])
+ assert dist(v[i]+n[i],row[:6]+mapped)<.0002
+for j in range(0,len(slots),4):
+ a,b,c,d=[v[i] for i in slots[j:j+4]]
+ u=[b[i]-a[i] for i in range(3)]
+ w=[c[i]-a[i] for i in range(3)]
+ cross=[u[i-2]*w[i-1]-u[i-1]*w[i-2] for i in range(3)]
+ assert sum(x*y for x,y in zip(cross,n[slots[j]]))>0
 for k,(_,y,z,*ids) in enumerate(rig):
  for sign in (-1,1):
-  sectors=set()
-  for i in set(blades).intersection(map(int,ids)):
-   if sign*v[i][0]<=0 or hypot(v[i][1]-y,v[i][2]-z)<9:continue
-   sector=round((atan2(v[i][2]-z,v[i][1]-y)-k*pi/18)*6/pi)%12
-   assert sector==blades[i]
-   sectors.add(sector)
-  assert len(sectors)==12
-print('144 alternating blades verified')
+  points=[int(i) for i in ids if sign*v[int(i)][0]>0]
+  tiles=Counter(int((n[i][3]-.5)*16)+4*int(n[i][4]*8) for i in points)
+  assert all(tiles[t]==24 for t in range(12))
+  assert tiles[12]==2*32*16 and tiles[13]==6*24
+  assert tiles[14] and tiles[15]
+  for i in points:
+   a,b,c=v[i]
+   r=hypot(b-y,c-z)
+   assert r<11.12
+   if r>1.1:assert 43.55<abs(a)<50.17
+   assert min(abs(t-y) for j,t,*rest in rig if t!=y)/2-.925>r
+print('12 closed guards, 24 rims, 72 spokes, 144 blades; winding, UVs and swept clearance OK')

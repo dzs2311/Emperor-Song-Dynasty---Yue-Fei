@@ -2,7 +2,7 @@
 import math,random,struct
 from pathlib import Path
 rng=random.Random(417)
-colors=[(180,140,95),(121,85,54)]*6+[(160,121,78),(98,67,45),(70,66,61),(134,94,62)]
+colors=[(180,140,95),(121,85,54)]*6+[(151,47,32),(202,161,111),(56,51,47),(207,141,68)]
 def noise(i,j,seed):
  a=(i*73856093)^(j*19349663)^(seed*83492791)
  return ((a*a*15731+a*789221+1376312589)&65535)/32768-1
@@ -40,7 +40,11 @@ for y in range(512):
    rgb=[(c*(1-bleach)+grey*bleach)*(1-.245*wet)+grain+wear
         for c,grey in zip(colors[tile],[(160,150,131),(117,106,91)][tile%2])]
   else:
-   rgb=[c*.93+grain for c in colors[tile]]
+   if tile==12:
+    scuff=smooth((.053-abs(min(v,1-v)-.09)+.023*fiber)*16)
+    rgb=[c+grain*.55+scuff*(raw-c) for c,raw in zip(colors[tile],(194,132,81))]
+   else:
+    rgb=[c+grain*(.85 if tile==13 else .38) for c in colors[tile]]
   delta=rng.gauss(0,4)+4*math.sin(phase)
   pixels.extend([max(0,min(255,int(c+delta))) for c in reversed(rgb)]+[255])
 with Path('work/YF_Oak.dds').open('wb') as f:

@@ -13,7 +13,7 @@ if(args.Length>1 && args[1]=="tiger"){
  Bind(tiger.Meshes.First().MaterialBindings[0],"YF_FeihuTeak.dds",false);
  return;
 }
-if(info.vertices.Count!=(args.Length>1 && args[1]=="check"?47053+File.ReadAllLines("frame.txt").Length:47053) || info.bytesPerVertex!=40 || sk.Bones[1].Name!="Bone_Root")throw new Exception("unexpected hull");
+if(info.vertices.Count!=(args.Length>1 && args[1]=="check"?47053-19055+File.ReadAllLines("frame.txt").Length:47053) || info.bytesPerVertex!=40 || sk.Bones[1].Name!="Bone_Root")throw new Exception("unexpected hull");
 if(args.Length==1){
  File.WriteAllLines("pts",info.vertices.Select(v=>string.Join(" ",v.position)));
  File.WriteAllLines("tri",info.triangles.Select(t=>string.Join(" ",t)));return;
@@ -34,7 +34,7 @@ if(args[1]=="check"){
  var r=anim.SampleBone(model,"Bone_Root",time);for(int i=0;i<6;i++){
  var a=anim.SampleBone(model,"YF_Paddle_"+i.ToString("D2"),time);
  var pos=lines[i].Split(' ').Take(3).Select(float.Parse).ToArray();
- double u=j/48.0,angle=Math.PI*(key=="Stop"?u*(2-u):4*u);
+ double u=j/48.0,angle=Math.PI*(key=="Stop"?0.5*u*(2-u):2*u);
  for(int c=0;c<3;c++){
  double expected=r[12+c]+pos[1]*r[4+c]+pos[2]*r[8+c];
  error=Math.Max(error,Math.Abs(a[12+c]-expected));
@@ -51,26 +51,6 @@ if(rig.Length!=8 || mesh.getNumBoneBindings()!=2)throw new Exception("binding co
 byte* bones=expand(w.getBonesPtr(),nb,8,152);w.setNumBones(nb+8);
 byte* bindings=expand(mesh.getBoneBindingsPtr(),2,6,36);mesh.setNumBoneBindings(8);
 byte* raw=*(byte**)mesh.getVerticesPtr();
-foreach(string line in File.ReadLines("shape.txt")){
- var row=line.Split(' ').Select(float.Parse).ToArray();
- int id=(int)row[0];
- if(id<0||id>=47053)throw new Exception("shape");
- for(int k=0;k<3;k++)((float*)(raw+40*id))[k]=row[k+1];
-}
-foreach(string line in File.ReadLines("paint.txt")){
- var uv=line.Split(' ').Select(float.Parse).ToArray();
- int id=(int)uv[0];
- if(id<0||id>=47053)throw new Exception("uv");
- float* vertex=(float*)(raw+40*id);
- double nx=vertex[5]*1.75/uv[4],ny=vertex[6],nz=vertex[7];
- double length=Math.Sqrt(nx*nx+ny*ny+nz*nz);
- if(length>0){
-  vertex[5]=(float)(nx/length);
-  vertex[6]=(float)((ny*Math.Cos(uv[3])-nz*Math.Sin(uv[3]))/length);
-  vertex[7]=(float)((ny*Math.Sin(uv[3])+nz*Math.Cos(uv[3]))/length);
- }
- vertex[8]=uv[1];vertex[9]=uv[2];
-}
 for(int i=0;i<8;i++){
  byte* b=bones+152*(nb+i);*(int*)b=name(i);*(int*)(b+4)=1;*(int*)(b+8)=1;
  float* p=(float*)(b+12);p[6]=p[7]=p[11]=p[15]=1;
@@ -84,43 +64,41 @@ for(int i=0;i<8;i++){
  if(i>=6)continue;
  int* bind=(int*)(bindings+36*(2+i));*bind=name(i);
  for(int j=1;j<=6;j++)((float*)bind)[j]=(j<=3?-1:1)*(j%3==1?58:12);
- foreach(int id in rig[i].Skip(3).Select(x=>(int)x)){
-  if(id<0||id>=47053||raw[40*id+12]!=255||raw[40*id+16]!=0)throw new Exception("bad weight "+id);
-  raw[40*id+16]=(byte)(2+i);
- }
+
 }
-// New quads share the hull material and root binding. Keep both source index formats.
+// Reclaim original wheel slots, then append the remaining quads.
 var frame=File.ReadAllLines("frame.txt");
 if(frame.Length%4!=0 || mesh.getGroup0TriCount()!=info.triangles.Count)throw new Exception("topology");
 int nv=info.vertices.Count,ni=info.triangles.Count*3,extra=frame.Length/4*6;
-raw=expand(mesh.getVerticesPtr(),nv,frame.Length,40);
-mesh.setNumVertices(nv+frame.Length);
+var pool=File.ReadAllLines("skip.txt").Select(int.Parse).ToArray();
+int added=frame.Length-pool.Length;
+raw=expand(mesh.getVerticesPtr(),nv,added,40);
+mesh.setNumVertices(nv+added);
 var cover=File.ReadAllLines("cover.txt").Select(int.Parse).ToArray();
 var panels=File.ReadAllLines("panels.txt");
 var removed=new HashSet<int>(cover);
 if(removed.Count!=288 || panels.Length!=288 || cover.Any(i=>i<0||i>=nv))throw new Exception("cover layout");
 removed.UnionWith(File.ReadAllLines("skip.txt").Select(int.Parse));
-var targets=cover.Concat(Enumerable.Range(nv,frame.Length)).ToArray();
+var targets=cover.Concat(pool).Concat(Enumerable.Range(nv,added)).ToArray();
 var rows=panels.Concat(frame).ToArray();
 for(int i=0;i<rows.Length;i++){
  var row=rows[i].Split(' ').Select(float.Parse).ToArray();
  float* dst=(float*)(raw+40*targets[i]);
  for(int k=0;k<8;k++)dst[k<3?k:k+2]=row[k];
- ((int*)dst)[3]=255; ((int*)dst)[4]=0;
+ ((int*)dst)[3]=255; ((int*)dst)[4]=row.Length==9?(int)row[8]:0;
 }
 bool shorts=mesh.getNumIndices16()==ni;
 if(!shorts && mesh.getNumIndices()!=ni)throw new Exception("index format");
-var faces=new List<int>();var timber=new List<int>();
+var faces=new List<int>();
 foreach(var face in info.triangles){
  int count=face.Count(v=>removed.Contains(v));
- if(count==0){if(raw[40*face[0]+16]>=2)timber.AddRange(face);else faces.AddRange(face);}
+ if(count==0)faces.AddRange(face);
  else if(count!=3)throw new Exception("shared hull vertex");
 }
 int[] corners={0,1,2,0,2,3};
 for(int i=0;i<targets.Length;i+=4)
  foreach(int k in corners)faces.Add(targets[i+k]);
-int hullCount=faces.Count/3;
-faces.AddRange(timber);
+
 extra=faces.Count-ni;
 if(faces.Max()>=65536)throw new Exception("index capacity");
 byte* idx=expand(shorts?mesh.getIndices16Ptr():mesh.getIndicesPtr(),ni,Math.Max(extra,0),shorts?2:4);
@@ -130,7 +108,7 @@ for(int i=0;i<faces.Count;i++){
 if(shorts)mesh.setNumIndices16(ni+extra);else mesh.setNumIndices(ni+extra);
 // One draw group. The original hull occupies the left half, oak repeats on the right.
 mesh.setGroup0TriCount(faces.Count/3);
-for(int i=0;i<nv+frame.Length;i++){
+for(int i=0;i<nv+added;i++){
  float* vert=(float*)(raw+40*i);
  vert[8]=raw[40*i+16]>=2?.5f+.25f*vert[8]:Math.Max(.00025f,.5f*vert[8]);
  if(raw[40*i+16]>=2)vert[9]*=.5f;
@@ -186,7 +164,7 @@ static int curve(int n,int dim,float duration,float* p,int clip){
  for(int j=0;j<n;j++){
   double u=(double)j/(n-1);k[j]=(float)(duration*u);
   if(dim==3){for(int m=0;m<3;m++)c[j*3+m]=p[m];continue;}
-  double a=Math.PI*(clip==0?2*u:clip==1?2*u:0.5*u*(2-u));
+  double a=Math.PI*(clip==2?.25*u*(2-u):u);
   c[j*4]=(float)Math.Sin(a);c[j*4+3]=(float)Math.Cos(a);
  }
  return (int)d;

@@ -53,7 +53,7 @@ def draw(q,faces,uv,ids,ship,wood,lights,z):
  return img
 def render(f,scale):
  root,axis=motion[f//4]
- angle=np.arctan2(axis[1,2],axis[1,1])+np.pi/10*(f%4)/4
+ angle=np.arctan2(axis[1,2],axis[1,1])+np.pi/20*(f%4)/4
  rot=axis[:3,:3].copy()
  rot[1:,1:]=[[np.cos(angle),np.sin(angle)],[-np.sin(angle),np.cos(angle)]]
  p=v.copy()
@@ -71,9 +71,9 @@ def render(f,scale):
  return Image.fromarray(im).resize((900,300),Image.LANCZOS)
 render(0,10).save('OakSide.png')
 frames=[]
-for f in range(40):
+for f in range(0,160,4):
  im=render(f,21)
  if not f:im.save('work/detail.png')
  if not f:palette=im.quantize(colors=192,dither=Image.NONE)
  frames.append(im.quantize(palette=palette,dither=Image.NONE))
-frames[0].save('OakMotion.gif',save_all=True,append_images=frames[1:],duration=50,loop=0)
+frames[0].save('RedMotion.gif',save_all=True,append_images=frames[1:],duration=[30,30,40]*13+[30],loop=0)
